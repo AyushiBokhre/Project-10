@@ -7,9 +7,9 @@ import java.util.Map;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 
-public class BaseCtl {
+public class BaseCtl <F extends BaseForm, T extends BaseDTO, S extends BaseServiceInt<T>> {
 
-		public ORSResponse validate(BindingResult bindingResult) {
+	public ORSResponse validate(BindingResult bindingResult) {
 
 			ORSResponse res = new ORSResponse(true);
 
