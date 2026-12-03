@@ -187,6 +187,9 @@ public class UserDTO extends BaseDTO {
 		this.imageId = imageId;
 	}
 
+	public String getName() {
+		return firstName + " " + lastName;
+	}
 
 
 	
