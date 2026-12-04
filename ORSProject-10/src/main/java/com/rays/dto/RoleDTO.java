@@ -38,6 +38,26 @@ public class RoleDTO extends BaseDTO {
 		return name;
 	}
 
+	@Override
+	public String getUniqueKey() {
+		return "name";
+	}
+
+	@Override
+	public String getUniqueValue() {
+		return name;
+	}
+
+	@Override
+	public String getLabel() {
+		return "Name";
+	}
+
+	@Override
+	public String getTableName() {
+		return "Role";
+	}
+
 	
 
 }

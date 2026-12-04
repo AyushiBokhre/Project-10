@@ -60,9 +60,17 @@ public abstract class BaseDTO implements DropDownList {
 	public void setModifiedDatetime(Timestamp modifiedDatetime) {
 		this.modifiedDatetime = modifiedDatetime;
 	}
+	public abstract String getUniqueKey();
+	
+	public abstract String getUniqueValue();
+	
+	public abstract String getLabel();
+	
+	public abstract String getTableName();
 	
 	public String getKey() {
 		return id+"";
 	}
+	
 	
 }

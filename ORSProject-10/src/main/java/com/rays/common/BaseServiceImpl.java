@@ -21,6 +21,13 @@ public class BaseServiceImpl<T extends BaseDTO,D extends BaseDAOInt<T>> implemen
 
 	@Override
 	public void update(T dto, UserContext userContext) {
+		T oldDto = baseDao.findByPK(dto.getId(), userContext);
+
+		if (oldDto != null) {
+			dto.setCreatedBy(oldDto.getCreatedBy());
+			dto.setCreatedDatetime(oldDto.getCreatedDatetime());
+		}
+
 		baseDao.update(dto, userContext);
 		
 	}
