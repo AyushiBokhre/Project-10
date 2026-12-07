@@ -9,7 +9,7 @@ import com.rays.common.BaseDTO;
 import com.rays.common.BaseForm;
 import com.rays.dto.UserDTO;
 
-public class UserForm extends BaseForm {
+public class UserForm extends BaseForm<UserDTO> {
 	private String firstName;
 	private String lastName;
 	private String loginId;
@@ -140,9 +140,9 @@ public class UserForm extends BaseForm {
 	}
 
 	@Override
-	public BaseDTO getDto() {
-		super.getDto();
-		UserDTO dto = (UserDTO) initDTO(new UserDTO());
+	public UserDTO getDto() {
+		
+		UserDTO dto = initDTO(new UserDTO());
 		dto.setFirstName(firstName);
 		dto.setLastName(lastName);
 		dto.setLoginId(loginId);

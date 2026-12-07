@@ -6,7 +6,7 @@ import com.rays.common.BaseDTO;
 import com.rays.common.BaseForm;
 import com.rays.dto.RoleDTO;
 
-public class RoleForm extends BaseForm {
+public class RoleForm extends BaseForm<RoleDTO> {
 
 	@NotEmpty(message = "role name is required")
 	private String name;
@@ -31,9 +31,9 @@ public class RoleForm extends BaseForm {
 	}
 
 	@Override
-	public BaseDTO getDto() {
+	public RoleDTO getDto() {
 
-		RoleDTO dto = (RoleDTO) initDTO(new RoleDTO());
+		RoleDTO dto = initDTO(new RoleDTO());
 
 		dto.setName(name);
 		dto.setDescription(description);

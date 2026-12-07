@@ -2,7 +2,7 @@ package com.rays.common;
 
 import java.sql.Timestamp;
 
-public class BaseForm {
+public class BaseForm<T extends BaseDTO> {
 	protected Long id;
 	protected String createdBy;
 	protected String modifiedBy;
@@ -49,18 +49,22 @@ public class BaseForm {
 		this.modifiedDatetime = modifiedDatetime;
 	}
 
-	public BaseDTO getDto(BaseDTO dto) {
-		dto.setId(id);
-		dto.setCreatedBy(createdBy);
-		dto.setModifiedBy(modifiedBy);
-		dto.setCreatedDatetime(createdDatetime);
-		dto.setModifiedDatetime(modifiedDatetime);
-		return dto;
+//	public BaseDTO getDto(BaseDTO dto) {
+//		dto.setId(id);
+//		dto.setCreatedBy(createdBy);
+//		dto.setModifiedBy(modifiedBy);
+//		dto.setCreatedDatetime(createdDatetime);
+//		dto.setModifiedDatetime(modifiedDatetime);
+//		return dto;
+//		
 		
-		
+//	}
+	
+	public BaseDTO getDto() {
+		return null;
 	}
 
-	public BaseDTO initDTO(BaseDTO dto) {
+	public T initDTO(T dto) {
 		if (id != null && id > 0) {
 			dto.setId(id);
 		} else {
@@ -69,9 +73,5 @@ public class BaseForm {
 		return dto;
 	}
 
-	public BaseDTO getDto() {
-		// TODO Auto-generated method stub
-		return null;
-	}
 
 }
