@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>User Form</title>
+</head>
+
+<body>
+
+    <div align="center" style="background: white;" >
+
+        <h2 style="text-align: center;">User Form</h2>
+        <h2 style="text-align: center; color:green;">{{form.message}}</h2>
+
+        <form >
+
+            First Name:
+            <input type="text" name="firstName" [(ngModel)]="form.data.firstName"
+                placeholder="Enter First Name"><br><br>
+
+            Last Name:
+            <input type="text" name="lastName" [(ngModel)]="form.data.lastName" placeholder="Enter Last Name"><br><br>
+
+            Login ID:
+            <input type="text" name="loginId" [(ngModel)]="form.data.loginId" placeholder="Enter Login ID"><br><br>
+
+            Password:
+            <input type="password" name="password" [(ngModel)]="form.data.password"
+                placeholder="Enter Password"><br><br>
+
+            DOB:
+            <input type="date" name="dob" [(ngModel)]="form.data.dob" placeholder="Enter Date of Birth"><br><br>
+
+            Gender:
+            <input type="radio" name="gender" [(ngModel)]="form.data.gender" value="Male"> Male
+            <input type="radio" name="gender" [(ngModel)]="form.data.gender" value="Female"> Female<br><br>
+
+
+            Mobile No:
+            <input type="text" name="phone" [(ngModel)]="form.data.phone"
+                placeholder="Enter Mobile Number"><br><br>
+
+            Alternate Mobile No:
+            <input type="text" name="alternateMobile" [(ngModel)]="form.data.alternateMobile"
+                placeholder="Enter Alternate Mobile Number"><br><br>
+
+            Role:
+            <input type="text" name="roleId" [(ngModel)]="form.data.roleId" placeholder="Enter Role ID"><br><br>
+
+            Status:
+            <select name="status" [(ngModel)]="form.data.status">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select><br><br>
+
+            <button (click)="save()" type="submit">
+                Save
+            </button>
+
+        </form>
+    </div>
+
+</body>
+
+</html>

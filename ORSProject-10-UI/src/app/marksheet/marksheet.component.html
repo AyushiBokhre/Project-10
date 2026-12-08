@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Marksheet Form</title>
+</head>
+
+<body>
+
+    <div style="background: white; width: 400px; margin: 30px auto; padding: 20px;">
+
+        <h2 style="text-align: center;">Marksheet Form</h2>
+
+        <h2 style="text-align: center; color: green;">
+            {{form.message}}
+        </h2>
+
+        <form>
+
+            Roll No:
+            <input type="text" name="rollNo" [(ngModel)]="form.data.rollNo"
+                placeholder="Enter Roll Number"><br><br>
+
+            Student Name:
+            <input type="text" name="studentName" [(ngModel)]="form.data.studentName"
+                placeholder="Enter Student Name"><br><br>
+
+            Physics:
+            <input type="number" name="physics" [(ngModel)]="form.data.physics"
+                placeholder="Enter Physics Marks"><br><br>
+
+            Chemistry:
+            <input type="number" name="chemistry" [(ngModel)]="form.data.chemistry"
+                placeholder="Enter Chemistry Marks"><br><br>
+
+            Mathematics:
+            <input type="number" name="mathematics" [(ngModel)]="form.data.mathematics"
+                placeholder="Enter Mathematics Marks"><br><br>
+
+            Total Marks:
+            <input type="number" name="total" [(ngModel)]="form.data.total"
+                placeholder="Enter Total Marks"><br><br>
+
+            Result:
+            <select name="result" [(ngModel)]="form.data.result">
+                <option value="">Select Result</option>
+                <option value="Pass">Pass</option>
+                <option value="Fail">Fail</option>
+            </select><br><br>
+
+            <button (click)="save()" type="submit">
+                Save
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

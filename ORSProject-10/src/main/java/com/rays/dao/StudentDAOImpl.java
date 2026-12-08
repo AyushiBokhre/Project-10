@@ -7,13 +7,25 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.rays.common.BaseDAOImpl;
+import com.rays.common.UserContext;
+import com.rays.dto.CollegeDTO;
 import com.rays.dto.StudentDTO;
 
 @Repository
 public class StudentDAOImpl extends BaseDAOImpl<StudentDTO> implements StudentDAOInt {
+	@Autowired
+	CollegeDAOInt collegeDao;
+
+	public void populate(StudentDTO dto, UserContext userContext) {
+		if (dto.getCollegeId() > 0) {
+			CollegeDTO collegeDto = collegeDao.findByPK(dto.getCollegeId(), userContext);
+			dto.setCollegeName(collegeDto.getName());
+		}
+	}
 
 	@Override
 	public Class<StudentDTO> getDTOClass() {

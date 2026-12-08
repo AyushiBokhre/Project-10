@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Role Form</title>
+</head>
+
+<body>
+
+  <div style="background: white;" align="center">
+
+    <h2 style="text-align: center;">Role Form</h2>
+    <h2 style="text-align: center; color:green;">{{form.message}}</h2>
+    <form>
+
+      Role Name:
+      <input type="text" name="name" [(ngModel)]="form.data.name" placeholder="Enter Role Name"><br><br>
+
+      Description:
+      <textarea name="description" [(ngModel)]="form.data.description"
+        placeholder="Enter Description"></textarea><br><br>
+      <button (click)="save()" type="submit">
+        Save
+      </button>
+
+    </form>
+  </div>
+
+</body>
+
+</html>

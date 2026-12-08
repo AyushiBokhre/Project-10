@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Faculty Form</title>
+</head>
+
+<body>
+
+    <div style="background: white; width: 400px; margin: 30px auto; padding: 20px;">
+
+        <h2 style="text-align: center;">Faculty Form</h2>
+
+        <h2 style="text-align: center; color: green;">
+            {{form.message}}
+        </h2>
+
+        <form>
+
+            First Name:
+            <input type="text" name="firstName" [(ngModel)]="form.data.firstName"
+                placeholder="Enter First Name"><br><br>
+
+            Last Name:
+            <input type="text" name="lastName" [(ngModel)]="form.data.lastName" placeholder="Enter Last Name"><br><br>
+
+            DOB:
+            <input type="text" name="dob" [(ngModel)]="form.data.dob" placeholder="Enter Date of Birth"><br><br>
+
+            Gender:
+            <select name="gender" [(ngModel)]="form.data.gender" placeholder="Enter Gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select><br><br>
+
+            Email:
+            <input type="email" name="email" [(ngModel)]="form.data.email" placeholder="Enter Email"><br><br>
+
+            Mobile No:
+            <input type="text" name="phoneNo" [(ngModel)]="form.data.phoneNo" placeholder="Enter Mobile Number"><br><br>
+
+            Qualification:
+            <input type="text" name="qualification" [(ngModel)]="form.data.qualification"
+                placeholder="Enter Qualification"><br><br>
+
+            College:
+            <input type="text" name="collegeId" [(ngModel)]="form.data.collegeId"
+                placeholder="Enter College ID"><br><br>
+
+            Course:
+            <input type="text" name="courseId" [(ngModel)]="form.data.courseId"
+                placeholder="Enter Course ID"><br><br>
+
+            Subject:
+            <input type="text" name="subjectId" [(ngModel)]="form.data.subjectId"
+                placeholder="Enter Subject ID"><br><br>
+
+            <button (click)="save()" type="submit">
+                Save
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

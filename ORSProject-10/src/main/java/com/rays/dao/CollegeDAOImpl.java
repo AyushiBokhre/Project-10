@@ -14,6 +14,7 @@ import com.rays.dto.CollegeDTO;
 
 @Repository
 public class CollegeDAOImpl extends BaseDAOImpl<CollegeDTO> implements CollegeDAOInt {
+	
 	@Override
 	public Class<CollegeDTO> getDTOClass() {
 		return CollegeDTO.class;

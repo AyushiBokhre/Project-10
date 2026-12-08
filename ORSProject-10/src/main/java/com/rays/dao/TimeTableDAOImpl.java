@@ -7,14 +7,37 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.rays.common.BaseDAOImpl;
+import com.rays.common.UserContext;
+import com.rays.dto.CollegeDTO;
+import com.rays.dto.CourseDTO;
+import com.rays.dto.FacultyDTO;
+import com.rays.dto.SubjectDTO;
 import com.rays.dto.TimeTableDTO;
 
 @Repository
 public class TimeTableDAOImpl extends BaseDAOImpl<TimeTableDTO> implements TimeTableDAOInt {
+	
+	@Autowired
+	CourseDAOInt courseDao;
+	@Autowired
+	SubjectDAOInt subjectDao;
 
+	public void populate(TimeTableDTO dto, UserContext userContext) {
+		if (dto.getCourseId() > 0) {
+			CourseDTO courseDto = courseDao.findByPK(dto.getCourseId(), userContext);
+			dto.setCourseName(courseDto.getName());
+		}
+
+		if (dto.getSubjectId() > 0) {
+			SubjectDTO sujectDto = subjectDao.findByPK(dto.getSubjectId(), userContext);
+			dto.setSubjectName(sujectDto.getName());
+		}
+
+	}
 	@Override
 	public Class getDTOClass() {
 		return TimeTableDTO.class;

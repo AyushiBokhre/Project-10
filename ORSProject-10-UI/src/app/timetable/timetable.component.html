@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>TimeTable Form</title>
+</head>
+
+<body>
+
+    <div style="background: white; width: 400px; margin: 50px auto; padding: 20px;">
+
+        <h2 style="text-align: center;">TimeTable Form</h2>
+
+        <h2 style="text-align: center; color: green;">
+            {{form.message}}
+        </h2>
+
+        <form>
+
+            Course:
+            <input type="text" name="courseId" [(ngModel)]="form.data.courseId"
+                placeholder="Enter Course ID"><br><br>
+
+            Subject:
+            <input type="text" name="subjectId" [(ngModel)]="form.data.subjectId"
+                placeholder="Enter Subject ID"><br><br>
+
+            Exam Date:
+            <input type="date" name="examDate" [(ngModel)]="form.data.examDate"><br><br>
+
+            Exam Time:
+            <input type="time" name="examTime" [(ngModel)]="form.data.examTime"
+                placeholder="Enter Exam Time"><br><br>
+
+            Semester:
+            <select name="semester" [(ngModel)]="form.data.semester">
+                <option value="">Select Semester</option>
+                <option value="First">First</option>
+                <option value="Second">Second</option>
+                <option value="Third">Third</option>
+                <option value="Fourth">Fourth</option>
+            </select><br><br>
+
+            Description:
+            <input type="text" name="description" [(ngModel)]="form.data.description"
+                placeholder="Enter Description"><br><br>
+
+            <button (click)="save()" type="submit">
+                Save
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

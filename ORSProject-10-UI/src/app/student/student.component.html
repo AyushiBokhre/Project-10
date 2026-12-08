@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Form</title>
+</head>
+
+<body>
+
+    <div style="background: white; width: 400px; margin: 30px auto; padding: 20px;">
+
+        <h2 style="text-align: center;">Student Form</h2>
+
+        <h2 style="text-align: center; color: green;">
+            {{form.message}}
+        </h2>
+
+        <form>
+
+            First Name:
+            <input type="text" name="firstName" [(ngModel)]="form.data.firstName"
+                placeholder="Enter First Name"><br><br>
+
+            Last Name:
+            <input type="text" name="lastName" [(ngModel)]="form.data.lastName"
+                placeholder="Enter Last Name"><br><br>
+
+            Email:
+            <input type="email" name="email" [(ngModel)]="form.data.email"
+                placeholder="Enter Email"><br><br>
+
+            Mobile No:
+            <input type="text" name="phoneNo" [(ngModel)]="form.data.phoneNo"
+                placeholder="Enter Mobile Number"><br><br>
+
+            Enroll No:
+            <input type="text" name="enrolNo" [(ngModel)]="form.data.enrolNo"
+                placeholder="Enter Enroll Number"><br><br>
+
+            DOB:
+            <input type="date" name="dob" [(ngModel)]="form.data.dob"><br><br>
+
+            College:
+            <input type="text" name="collegeId" [(ngModel)]="form.data.collegeId"
+                placeholder="Enter College ID"><br><br>
+
+            <button (click)="save()" type="submit">
+                Save
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

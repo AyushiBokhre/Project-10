@@ -41,12 +41,12 @@ public class UserForm extends BaseForm<UserDTO> {
 		this.lastName = lastName;
 	}
 
-	public String getLoginIdId() {
-		return loginId;
+	public String getLoginId() {
+	    return loginId;
 	}
 
-	public void setLogin(String login) {
-		this.loginId = login;
+	public void setLoginId(String loginId) {
+	    this.loginId = loginId;
 	}
 
 	public String getPassword() {

@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Subject Form</title>
+</head>
+
+<body>
+
+    <div style="background: white; width: 400px; margin: 30px auto; padding: 20px;">
+
+        <h2 style="text-align: center;">Subject Form</h2>
+
+        <h2 style="text-align: center; color: green;">
+            {{form.message}}
+        </h2>
+
+        <form>
+
+            Subject Name:
+            <input type="text" name="name" [(ngModel)]="form.data.name"
+                placeholder="Enter Subject Name"><br><br>
+
+            Description:
+            <textarea name="description" [(ngModel)]="form.data.description"
+                placeholder="Enter Description"></textarea><br><br>
+
+            Course:
+            <input type="text" name="courseId" [(ngModel)]="form.data.courseId"
+                placeholder="Enter Course ID"><br><br>
+
+           
+            <button (click)="save()" type="submit">
+                Save
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
