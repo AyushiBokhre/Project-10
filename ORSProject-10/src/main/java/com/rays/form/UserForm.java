@@ -1,29 +1,51 @@
 package com.rays.form;
 
-import java.sql.Timestamp;
 import java.util.Date;
 
-import javax.persistence.Column;
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Pattern;
 
 import com.rays.common.BaseDTO;
 import com.rays.common.BaseForm;
 import com.rays.dto.UserDTO;
 
 public class UserForm extends BaseForm<UserDTO> {
+
+	@NotEmpty(message = "First Name is required")
 	private String firstName;
+
+	@NotEmpty(message = "Last Name is required")
 	private String lastName;
+
+	@NotEmpty(message = "Login Id is required")
 	private String loginId;
+
+	@NotEmpty(message = "Password is required")
 	private String password;
+
+	@NotNull(message = "Role is required")
+	@Min(1)
 	private Long roleId;
-	private String roleName; 
+
+	private String roleName = null;
+
+	@NotNull(message = "Date of birth is required")
 	private Date dob;
+
+	@NotEmpty(message = "Gender is required")
 	private String gender;
+
+	@NotNull(message = "Mobile No is required")
+	@Pattern(regexp = "(^$|[0-9]{10})")
 	private String phone;
+
+	@NotEmpty(message = "Alternate Mobile No is required")
 	private String alternateMobile;
+
+	@NotEmpty(message = "Status is required")
 	private String status;
-	private Timestamp lastLogin;
-	private Integer unsucessfullLoginAttempt = 0;
-	private Long imageId;
 
 	public String getFirstName() {
 		return firstName;
@@ -42,11 +64,11 @@ public class UserForm extends BaseForm<UserDTO> {
 	}
 
 	public String getLoginId() {
-	    return loginId;
+		return loginId;
 	}
 
 	public void setLoginId(String loginId) {
-	    this.loginId = loginId;
+		this.loginId = loginId;
 	}
 
 	public String getPassword() {
@@ -57,8 +79,6 @@ public class UserForm extends BaseForm<UserDTO> {
 		this.password = password;
 	}
 
-	
-	
 	public Long getRoleId() {
 		return roleId;
 	}
@@ -115,33 +135,9 @@ public class UserForm extends BaseForm<UserDTO> {
 		this.status = status;
 	}
 
-	public Timestamp getLastLogin() {
-		return lastLogin;
-	}
-
-	public void setLastLogin(Timestamp lastLogin) {
-		this.lastLogin = lastLogin;
-	}
-
-	public Integer getUnsucessfullLoginAttempt() {
-		return unsucessfullLoginAttempt;
-	}
-
-	public void setUnsucessfullLoginAttempt(Integer unsucessfullLoginAttempt) {
-		this.unsucessfullLoginAttempt = unsucessfullLoginAttempt;
-	}
-
-	public Long getImageId() {
-		return imageId;
-	}
-
-	public void setImageId(Long imageId) {
-		this.imageId = imageId;
-	}
-
 	@Override
-	public UserDTO getDto() {
-		
+	public BaseDTO getDto() {
+
 		UserDTO dto = initDTO(new UserDTO());
 		dto.setFirstName(firstName);
 		dto.setLastName(lastName);
@@ -154,10 +150,7 @@ public class UserForm extends BaseForm<UserDTO> {
 		dto.setPhone(phone);
 		dto.setAlternateMobile(alternateMobile);
 		dto.setStatus(status);
-		dto.setLastLogin(lastLogin);
-		dto.setUnsucessfullLoginAttempt(unsucessfullLoginAttempt);
-		dto.setImageId(imageId);
+
 		return dto;
 	}
-
 }
