@@ -10,48 +10,99 @@ import { StudentComponent } from './student/student.component';
 import { TimetableComponent } from './timetable/timetable.component';
 import { FacultyComponent } from './faculty/faculty.component';
 import { MarksheetComponent } from './marksheet/marksheet.component';
+import { UserlistComponent } from './user/userlist.component';
+import { RolelistComponent } from './role/rolelist.component';
+import { CollegelistComponent } from './college/collegelist.component';
+import { StudentlistComponent } from './student/studentlist.component';
+import { SubjectlistComponent } from './subject/subjectlist.component';
+import { CourselistComponent } from './course/courselist.component';
+import { MarksheetlistComponent } from './marksheet/marksheetlist.component';
+import { FacultylistComponent } from './faculty/facultylist.component';
+import { TimetablelistComponent } from './timetable/timetalelist.component';
 
 const routes: Routes = [
-  { path: 'welcome', 
-    component: WelcomeComponent 
+  {
+    path: 'welcome',
+    component: WelcomeComponent
   },
   {
-    path:'role',
+    path: 'role',
     component: RoleComponent
- },
- {
-    path:'user',
+  },
+  {
+    path: 'user',
     component: UserComponent
   },
   {
-    path:'college',
+    path: 'college',
     component: CollegeComponent
   },
   {
-    path:'student',
+    path: 'student',
     component: StudentComponent
   },
-   {
-    path:'marksheet',
+  {
+    path: 'marksheet',
     component: MarksheetComponent
   },
   {
-    path:'course',
+    path: 'course',
     component: CourseComponent
   },
   {
-    path:'subject',
+    path: 'subject',
     component: SubjectComponent
   },
-   {
-    path:'timetable',
+  {
+    path: 'timetable',
     component: TimetableComponent
+  },
+  {
+    path: 'faculty',
+    component: FacultyComponent
+  },
+  {
+    path: 'userList',
+    component: UserlistComponent
+  },
+  {
+    path: 'roleList',
+    component: RolelistComponent
+  },
+  {
+    path: 'collegeList',
+    component: CollegelistComponent
+  },
+  {
+    path: 'studentList',
+    component: StudentlistComponent
    },
    {
-    path:'faculty',
-    component: FacultyComponent
+    path: 'subjectList',
+    component: SubjectlistComponent
+   },
+{
+    path: 'courseList',
+    component: CourselistComponent
+   },
+   {
+    path: 'marksheetList',
+    component: MarksheetlistComponent
+   },
+   {
+    path: 'facultyList',
+    component: FacultylistComponent
+   },
+   {
+    path: 'timetableList',
+    component: TimetablelistComponent
    }
-    
+
+
+
+
+
+
 ];
 
 @NgModule({

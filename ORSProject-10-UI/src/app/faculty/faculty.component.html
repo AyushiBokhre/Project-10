@@ -7,56 +7,123 @@
 
 <body>
 
-    <div style="background: white; width: 400px; margin: 30px auto; padding: 20px;">
+    <div style="background: #f5f7fa; width: 400px; margin: 30px auto;
+                padding: 25px; border-radius: 8px;
+                box-shadow: 0 2px 10px #ccc;">
 
-        <h2 style="text-align: center;">Faculty Form</h2>
+        <h2 style="text-align: center; color: #333;">Faculty Form</h2>
 
-        <h2 style="text-align: center; color: green;">
+        <!-- Response Message -->
+        <h3 style="text-align: center; color: green; background: #e8f5e9;
+                   padding: 10px; border-radius: 5px;">
             {{form.message}}
-        </h2>
+        </h3>
 
         <form>
 
             First Name:
             <input type="text" name="firstName" [(ngModel)]="form.data.firstName"
-                placeholder="Enter First Name"><br><br>
+                placeholder="Enter First Name"
+                style="width: 95%; padding: 8px; margin-top: 5px;">
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.firstName}}
+            </span>
+            <br><br>
 
             Last Name:
-            <input type="text" name="lastName" [(ngModel)]="form.data.lastName" placeholder="Enter Last Name"><br><br>
+            <input type="text" name="lastName" [(ngModel)]="form.data.lastName"
+                placeholder="Enter Last Name"
+                style="width: 95%; padding: 8px; margin-top: 5px;">
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.lastName}}
+            </span>
+            <br><br>
 
             DOB:
-            <input type="text" name="dob" [(ngModel)]="form.data.dob" placeholder="Enter Date of Birth"><br><br>
+            <input type="text" name="dob" [(ngModel)]="form.data.dob"
+                placeholder="Enter Date of Birth"
+                style="width: 95%; padding: 8px; margin-top: 5px;">
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.dob}}
+            </span>
+            <br><br>
 
             Gender:
-            <select name="gender" [(ngModel)]="form.data.gender" placeholder="Enter Gender">
+            <select name="gender" [(ngModel)]="form.data.gender"
+                style="width: 100%; padding: 8px; margin-top: 5px;">
+                <option value="undefined">-----Select-----</option>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
                 <option value="Other">Other</option>
-            </select><br><br>
+            </select>
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.gender}}
+            </span>
+            <br><br>
 
             Email:
-            <input type="email" name="email" [(ngModel)]="form.data.email" placeholder="Enter Email"><br><br>
+            <input type="email" name="email" [(ngModel)]="form.data.email"
+                placeholder="Enter Email"
+                style="width: 95%; padding: 8px; margin-top: 5px;">
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.email}}
+            </span>
+            <br><br>
 
             Mobile No:
-            <input type="text" name="phoneNo" [(ngModel)]="form.data.phoneNo" placeholder="Enter Mobile Number"><br><br>
+            <input type="text" name="phoneNo" [(ngModel)]="form.data.phoneNo"
+                placeholder="Enter Mobile Number"
+                style="width: 95%; padding: 8px; margin-top: 5px;">
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.phoneNo}}
+            </span>
+            <br><br>
 
             Qualification:
             <input type="text" name="qualification" [(ngModel)]="form.data.qualification"
-                placeholder="Enter Qualification"><br><br>
+                placeholder="Enter Qualification"
+                style="width: 95%; padding: 8px; margin-top: 5px;">
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.qualification}}
+            </span>
+            <br><br>
 
-            College:
-            <input type="text" name="collegeId" [(ngModel)]="form.data.collegeId"
-                placeholder="Enter College ID"><br><br>
+             College:
+            <select name="collegeId" [(ngModel)]="form.data.collegeId"  style="width: 100%; padding: 8px; margin-top: 5px;">
+                    <option value="undefined">------------Select------------</option>
+                    <option *ngFor="let obj of form.preload.collegeList" [value]="obj.key">{{obj.value}}</option>
+                </select>
 
-            Course:
-            <input type="text" name="courseId" [(ngModel)]="form.data.courseId"
-                placeholder="Enter Course ID"><br><br>
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.collegeId}}
+            </span>
+            <br><br>
+
+             Course:
+            <select name="courseId" [(ngModel)]="form.data.courseId"  style="width: 100%; padding: 8px; margin-top: 5px;">
+                    <option value="undefined">------------Select------------</option>
+                    <option *ngFor="let obj of form.preload.courseList" [value]="obj.key">{{obj.value}}</option>
+                </select>
+
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.courseId}}
+            </span>
+            <br><br>
 
             Subject:
-            <input type="text" name="subjectId" [(ngModel)]="form.data.subjectId"
-                placeholder="Enter Subject ID"><br><br>
+            <select name="subjectId" [(ngModel)]="form.data.subjectId"  style="width: 100%; padding: 8px; margin-top: 5px;">
+                    <option value="undefined">------------Select------------</option>
+                    <option *ngFor="let obj of form.preload.subjectList" [value]="obj.key">{{obj.value}}</option>
+                </select>
 
-            <button (click)="save()" type="submit">
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.subjectId}}
+            </span>
+            <br><br>
+
+            <button (click)="submit()" type="submit"
+                style="background: #1976d2; color: white; padding: 10px 25px;
+                       border: none; border-radius: 5px; cursor: pointer;">
                 Save
             </button>
 

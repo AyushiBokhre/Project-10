@@ -8,30 +8,53 @@
 
 <body>
 
-    <div style="background: white; width: 400px; margin: 30px auto; padding: 20px;">
+    <div style="background: #f5f7fa; width: 400px; margin: 30px auto;
+                padding: 25px; border-radius: 8px;
+                box-shadow: 0 2px 10px #ccc;">
 
-        <h2 style="text-align: center;">Course Form</h2>
+        <h2 style="text-align: center; color: #333;">Course Form</h2>
 
-        <h2 style="text-align: center; color: green;">
+        <!-- Response Message -->
+        <h3 style="text-align: center; color: green; background: #e8f5e9;
+                   padding: 10px; border-radius: 5px;">
             {{form.message}}
-        </h2>
+        </h3>
 
         <form>
 
             Course Name:
             <input type="text" name="name" [(ngModel)]="form.data.name"
-                placeholder="Enter Course Name"><br><br>
+                placeholder="Enter Course Name"
+                style="width: 95%; padding: 8px; margin-top: 5px;">
+
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.name}}
+            </span>
+            <br><br>
 
             Description:
             <textarea name="description" [(ngModel)]="form.data.description"
-                placeholder="Enter Description"></textarea><br><br>
+                placeholder="Enter Description"
+                style="width: 95%; padding: 8px; margin-top: 5px;"></textarea>
+
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.description}}
+            </span>
+            <br><br>
 
             Duration:
             <input type="text" name="duration" [(ngModel)]="form.data.duration"
-                placeholder="Enter Duration"><br><br>
+                placeholder="Enter Duration"
+                style="width: 95%; padding: 8px; margin-top: 5px;">
 
-         
-            <button (click)="save()" type="submit">
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.duration}}
+            </span>
+            <br><br>
+
+            <button (click)="submit()" type="submit"
+                style="background: #1976d2; color: white; padding: 10px 25px;
+                       border: none; border-radius: 5px; cursor: pointer;">
                 Save
             </button>
 

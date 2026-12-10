@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 
@@ -8,48 +7,89 @@
 
 <body>
 
-    <div style="background: white; width: 400px; margin: 30px auto; padding: 20px;">
+    <div style="background: #f5f7fa; width: 400px; margin: 30px auto;
+                padding: 25px; border-radius: 8px;
+                box-shadow: 0 2px 10px #ccc;">
 
-        <h2 style="text-align: center;">Marksheet Form</h2>
+        <h2 style="text-align: center; color: #333;">Marksheet Form</h2>
 
-        <h2 style="text-align: center; color: green;">
+        <!-- Response Message -->
+        <h3 style="text-align: center; color: green; background: #e8f5e9;
+                   padding: 10px; border-radius: 5px;">
             {{form.message}}
-        </h2>
+        </h3>
 
         <form>
 
             Roll No:
             <input type="text" name="rollNo" [(ngModel)]="form.data.rollNo"
-                placeholder="Enter Roll Number"><br><br>
+                placeholder="Enter Roll Number"
+                style="width: 95%; padding: 8px; margin-top: 5px;">
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.rollNo}}
+            </span>
+            <br><br>
 
             Student Name:
             <input type="text" name="studentName" [(ngModel)]="form.data.studentName"
-                placeholder="Enter Student Name"><br><br>
+                placeholder="Enter Student Name"
+                style="width: 95%; padding: 8px; margin-top: 5px;">
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.studentName}}
+            </span>
+            <br><br>
 
             Physics:
             <input type="number" name="physics" [(ngModel)]="form.data.physics"
-                placeholder="Enter Physics Marks"><br><br>
+                placeholder="Enter Physics Marks"
+                style="width: 95%; padding: 8px; margin-top: 5px;">
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.physics}}
+            </span>
+            <br><br>
 
             Chemistry:
             <input type="number" name="chemistry" [(ngModel)]="form.data.chemistry"
-                placeholder="Enter Chemistry Marks"><br><br>
+                placeholder="Enter Chemistry Marks"
+                style="width: 95%; padding: 8px; margin-top: 5px;">
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.chemistry}}
+            </span>
+            <br><br>
 
             Mathematics:
             <input type="number" name="mathematics" [(ngModel)]="form.data.mathematics"
-                placeholder="Enter Mathematics Marks"><br><br>
+                placeholder="Enter Mathematics Marks"
+                style="width: 95%; padding: 8px; margin-top: 5px;">
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.mathematics}}
+            </span>
+            <br><br>
 
             Total Marks:
             <input type="number" name="total" [(ngModel)]="form.data.total"
-                placeholder="Enter Total Marks"><br><br>
+                placeholder="Enter Total Marks"
+                style="width: 95%; padding: 8px; margin-top: 5px;">
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.total}}
+            </span>
+            <br><br>
 
             Result:
-            <select name="result" [(ngModel)]="form.data.result">
+            <select name="result" [(ngModel)]="form.data.result"
+                style="width: 100%; padding: 8px; margin-top: 5px;">
                 <option value="">Select Result</option>
                 <option value="Pass">Pass</option>
                 <option value="Fail">Fail</option>
-            </select><br><br>
+            </select>
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.result}}
+            </span>
+            <br><br>
 
-            <button (click)="save()" type="submit">
+            <button (click)="submit()" type="submit"
+                style="background: #1976d2; color: white; padding: 10px 25px;
+                       border: none; border-radius: 5px; cursor: pointer;">
                 Save
             </button>
 

@@ -2,29 +2,54 @@
 <html>
 
 <head>
-  <title>Role Form</title>
+    <title>Role Form</title>
 </head>
 
 <body>
 
-  <div style="background: white;" align="center">
+    <div style="background: #f5f7fa; width: 400px; margin: 30px auto;
+                padding: 25px; border-radius: 8px;
+                box-shadow: 0 2px 10px #ccc;">
 
-    <h2 style="text-align: center;">Role Form</h2>
-    <h2 style="text-align: center; color:green;">{{form.message}}</h2>
-    <form>
+        <h2 style="text-align: center; color: #333;">Role Form</h2>
 
-      Role Name:
-      <input type="text" name="name" [(ngModel)]="form.data.name" placeholder="Enter Role Name"><br><br>
+        <!-- Response Message -->
+        <h3 style="text-align: center; color: green; background: #e8f5e9;
+                   padding: 10px; border-radius: 5px;">
+            {{form.message}}
+        </h3>
 
-      Description:
-      <textarea name="description" [(ngModel)]="form.data.description"
-        placeholder="Enter Description"></textarea><br><br>
-      <button (click)="save()" type="submit">
-        Save
-      </button>
+        <form>
 
-    </form>
-  </div>
+            Role Name:
+            <input type="text" name="name" [(ngModel)]="form.data.name"
+                placeholder="Enter Role Name"
+                style="width: 95%; padding: 8px; margin-top: 5px;">
+
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.name}}
+            </span>
+            <br><br>
+
+            Description:
+            <textarea name="description" [(ngModel)]="form.data.description"
+                placeholder="Enter Description"
+                style="width: 95%; padding: 8px; margin-top: 5px;"></textarea>
+
+            <span style="color: red; font-size: 13px;">
+                {{form.inputerror.description}}
+            </span>
+            <br><br>
+
+            <button (click)="submit()" type="submit"
+                style="background: #1976d2; color: white; padding: 10px 25px;
+                       border: none; border-radius: 5px; cursor: pointer;">
+                Save
+            </button>
+
+        </form>
+
+    </div>
 
 </body>
 

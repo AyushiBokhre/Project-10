@@ -11,5 +11,6 @@ import com.rays.service.CourseServiceInt;
 @RestController
 @RequestMapping(value="Course")
 public class CourseCtl extends BaseCtl<CourseForm,CourseDTO,CourseServiceInt> {
+	
 
 }

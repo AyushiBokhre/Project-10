@@ -1,0 +1,145 @@
+<div align="center"
+    style="background: #f5f7fa; margin: 20px auto; padding: 20px;
+           border-radius: 8px; box-shadow: 0 2px 10px #ccc;">
+
+    <h1 align="center" style="margin-bottom: 15px; color: navy;">Role List</h1>
+
+    <!-- Response Message -->
+    <div style="height: 35px; margin-bottom: 10px; text-align: center;">
+        <h3 style="margin: 0; color: green;" *ngIf="!form.error && form.message">{{ form.message }}</h3>
+        <h3 style="margin: 0; color: red;" *ngIf="form.error && form.message">{{ form.message }}</h3>
+    </div>
+
+    <div *ngIf="form.list.length > 0">
+
+        <!-- Search Section -->
+        <table style="width: 100%; background: white; padding: 10px;
+                      border-radius: 6px; box-shadow: 0 1px 5px #ddd;">
+            <tr>
+                <td align="center" style="padding: 10px;">
+
+                    <label><b>Role Name: </b></label>
+                    <input type="text" name="name"
+                        [(ngModel)]="form.searchParams.name"
+                        placeholder="Enter Role Name"
+                        style="padding: 8px; margin: 5px; border: 1px solid #ccc;
+                               border-radius: 4px;">&nbsp;
+
+                    <label><b>Description: </b></label>
+                    <input type="text" name="description"
+                        [(ngModel)]="form.searchParams.description"
+                        placeholder="Enter Description"
+                        style="padding: 8px; margin: 5px; border: 1px solid #ccc;
+                               border-radius: 4px;">&nbsp;
+
+                    <button (click)="search()"
+                        style="background: #1976d2; color: white; padding: 8px 15px;
+                               border: none; border-radius: 5px; cursor: pointer;">
+                        Search
+                    </button>&nbsp;
+
+                    <button (click)="reset()"
+                        style="background: #757575; color: white; padding: 8px 15px;
+                               border: none; border-radius: 5px; cursor: pointer;">
+                        Reset
+                    </button>
+
+                </td>
+            </tr>
+        </table>
+
+        <br>
+
+        <!-- Role Table -->
+        <div style="overflow-x: auto; background: white; border-radius: 6px;">
+
+            <table border="1" style="width: 100%; border-collapse: collapse;
+                                    text-align: center; border: 1px solid #ccc;">
+
+                <tr style="background-color: #e1e6f1e3; color: #333;">
+                    <th style="padding: 10px;">
+                        <input type="checkbox" [(ngModel)]="isMasterSel"
+                            (change)="checkUncheckAll($event)" />
+                    </th>
+                    <th style="padding: 10px;">S.No</th>
+                    <th style="padding: 10px;">Role Name</th>
+                    <th style="padding: 10px;">Description</th>
+                    <th style="padding: 10px;">Edit</th>
+                </tr>
+
+                <tr align="center" *ngFor="let m of form.list; let i = index"
+                    style="background: white;">
+
+                    <td style="padding: 8px;">
+                        <input type="checkbox" #checkboxes
+                            (change)="checklistUpdate()" [id]="m.id"
+                            [value]="isMasterSel">
+                    </td>
+
+                    <td style="padding: 8px;">{{(form.pageNo*5)+i+ 1}}</td>
+                    <td style="padding: 8px;">{{m.name}}</td>
+                    <td style="padding: 8px;">{{m.description}}</td>
+
+                    <td style="padding: 8px;">
+                        <a (click)="forward('/role')"
+                            style="cursor: pointer; color: #1976d2; text-decoration: none;">
+                            Edit
+                        </a>
+                    </td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <br>
+
+        <!-- Pagination and Action Buttons -->
+        <table style="width: 100%;">
+            <tr>
+                <td style="width: 25%">
+                    <button (click)="previous()" [disabled]="form.pageNo == 0"
+                        style="background: #757575; color: white; padding: 9px 15px;
+                               border: none; border-radius: 5px; cursor: pointer;">
+                        Previous
+                    </button>
+                </td>
+
+                <td align="center" style="width: 25%">
+                    <button (click)="forward('/role')"
+                        style="background: #1976d2; color: white; padding: 9px 20px;
+                               border: none; border-radius: 5px; cursor: pointer;">
+                        New
+                    </button>
+                </td>
+
+                <td align="center" style="width: 25%">
+                    <button (click)="deleteMany()"
+                        style="background: #d32f2f; color: white; padding: 9px 20px;
+                               border: none; border-radius: 5px; cursor: pointer;">
+                        Delete
+                    </button>
+                </td>
+
+                <td style="width: 25%" align="right">
+                    <button (click)="next()" [disabled]="form.nextListSize == 0"
+                        style="background: #757575; color: white; padding: 9px 15px;
+                               border: none; border-radius: 5px; cursor: pointer;">
+                        Next
+                    </button>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <br>
+
+    <div *ngIf="form.list.length == 0">
+        <button (click)="reset()"
+            style="background: #1976d2; color: white; padding: 10px 25px;
+                   border: none; border-radius: 5px; cursor: pointer;">
+            Back
+        </button>
+    </div>
+
+</div>

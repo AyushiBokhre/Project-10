@@ -1,101 +1,206 @@
+<div style="background: #f5f7fa; width: 550px; margin: 30px auto;
+            padding: 25px; border-radius: 8px;
+            box-shadow: 0 2px 10px #ccc;">
 
+    <h2 *ngIf="!form.data.id" style="text-align: center; color: navy;">
+        Add User
+    </h2>
 
-<div align="center">
-    <h1 *ngIf="!form.data.id" align="center" style="margin-bottom: 5px; color: navy">Add User</h1>
-    <h1 *ngIf="form.data.id>0" align="center" style="margin-bottom: 5px; color: navy">Update User</h1>
+    <h2 *ngIf="form.data.id>0" style="text-align: center; color: navy;">
+        Update User
+    </h2>
 
-    <div style="height: 20px; margin-bottom: 10px; text-align: center;">
-        <h3 style="margin: 0; color: green;" *ngIf="!form.error && form.message">{{ form.message }}</h3>
-        <h3 style="margin: 0; color: red;" *ngIf="form.error && form.message">{{ form.message }}</h3>
+    <!-- Response Message -->
+    <div style="height: 35px; margin-bottom: 10px; text-align: center;">
+        <h3 style="margin: 0; color: green;"
+            *ngIf="!form.error && form.message">
+            {{ form.message }}
+        </h3>
+
+        <h3 style="margin: 0; color: red;"
+            *ngIf="form.error && form.message">
+            {{ form.message }}
+        </h3>
     </div>
 
-    <table>
-        <tr>
-            <th align="left">First Name<span style="color: red">*</span></th>
-            <td><input type="text" name="firstName" [(ngModel)]="form.data.firstName" placeholder="Enter First Name"></td>
-            <td style="position: fixed; color: red;">{{form.inputerror.firstName}}</td>
-        </tr>
+    <form>
 
-        <tr>
-            <th align="left">Last Name<span style="color: red">*</span></th>
-            <td><input type="text" name="lastName" [(ngModel)]="form.data.lastName" placeholder="Enter Last Name"></td>
-            <td style="position: fixed; color: red;">{{form.inputerror.lastName}}</td>
-        </tr>
+        <!-- First Name -->
+        <div style="margin-bottom: 15px;">
+            <label style="display: inline-block; width: 155px;">
+                First Name <span style="color: red">*</span>
+            </label>
+            <input type="text" name="firstName"
+                [(ngModel)]="form.data.firstName"
+                placeholder="Enter First Name"
+                style="width: 65%; padding: 8px; border: 1px solid #ccc;
+                       border-radius: 4px;">
+            <div style="color: red; font-size: 13px; margin-left: 160px;">
+                {{form.inputerror.firstName}}
+            </div>
+        </div>
 
-        <tr>
-            <th align="left">Login Id<span style="color: red">*</span></th>
-            <td><input type="text" name="loginId" [(ngModel)]="form.data.loginId" placeholder="Enter Login ID"></td>
-            <td style="position: fixed; color: red;">{{form.inputerror.loginId}}</td>
-        </tr>
+        <!-- Last Name -->
+        <div style="margin-bottom: 15px;">
+            <label style="display: inline-block; width: 155px;">
+                Last Name <span style="color: red">*</span>
+            </label>
+            <input type="text" name="lastName"
+                [(ngModel)]="form.data.lastName"
+                placeholder="Enter Last Name"
+                style="width: 65%; padding: 8px; border: 1px solid #ccc;
+                       border-radius: 4px;">
+            <div style="color: red; font-size: 13px; margin-left: 160px;">
+                {{form.inputerror.lastName}}
+            </div>
+        </div>
 
-        <tr>
-            <th align="left">Password<span style="color: red">*</span></th>
-            <td><input type="password" name="password" [(ngModel)]="form.data.password" placeholder="Enter Password"></td>
-            <td style="position: fixed; color: red;">{{form.inputerror.password}}</td>
-        </tr>
+        <!-- Login Id -->
+        <div style="margin-bottom: 15px;">
+            <label style="display: inline-block; width: 155px;">
+                Login Id <span style="color: red">*</span>
+            </label>
+            <input type="text" name="loginId"
+                [(ngModel)]="form.data.loginId"
+                placeholder="Enter Login ID"
+                style="width: 65%; padding: 8px; border: 1px solid #ccc;
+                       border-radius: 4px;">
+            <div style="color: red; font-size: 13px; margin-left: 160px;">
+                {{form.inputerror.loginId}}
+            </div>
+        </div>
 
-        <tr>
-            <th align="left">Date of Birth<span style="color: red">*</span></th>
-            <td><input type="date" name="dob" [(ngModel)]="form.data.dob" [ngModel]="form.data.dob | date:'yyyy-MM-dd'" placeholder="Select Date of Birth" style="width: 97%;"></td>
-            <td style="position: fixed; color: red;">{{form.inputerror.dob}}</td>
-        </tr>
+        <!-- Password -->
+        <div style="margin-bottom: 15px;">
+            <label style="display: inline-block; width: 155px;">
+                Password <span style="color: red">*</span>
+            </label>
+            <input type="password" name="password"
+                [(ngModel)]="form.data.password"
+                placeholder="Enter Password"
+                style="width: 65%; padding: 8px; border: 1px solid #ccc;
+                       border-radius: 4px;">
+            <div style="color: red; font-size: 13px; margin-left: 160px;">
+                {{form.inputerror.password}}
+            </div>
+        </div>
 
-        <tr>
-            <th align="left">Gender<span style="color: red">*</span></th>
-            <td>
-                <select name="gender" [(ngModel)]="form.data.gender" style="width: 170px;">
-                    <option value="undefined">------------Select------------</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                </select>
-            </td>
-            <td style="position: fixed; color: red;">{{form.inputerror.gender}}</td>
-        </tr>
+        <!-- Date of Birth -->
+        <div style="margin-bottom: 15px;">
+            <label style="display: inline-block; width: 155px;">
+                Date of Birth <span style="color: red">*</span>
+            </label>
+            <input type="date" name="dob"
+                [(ngModel)]="form.data.dob"
+                [ngModel]="form.data.dob | date:'yyyy-MM-dd'"
+                placeholder="Select Date of Birth"
+                style="width: 65%; padding: 8px; border: 1px solid #ccc;
+                       border-radius: 4px;">
+            <div style="color: red; font-size: 13px; margin-left: 160px;">
+                {{form.inputerror.dob}}
+            </div>
+        </div>
 
-        <tr>
-            <th align="left">Role<span style="color: red">*</span></th>
-            <td>
-                <select name="roleId" [(ngModel)]="form.data.roleId" style="width: 170px;">
-                    <option value="undefined">------------Select------------</option>
-                    <option *ngFor="let obj of form.preload.roleList" [value]="obj.key">{{obj.value}}</option>
-                </select>
-            </td>
-            <td style="position: fixed; color: red;">{{form.inputerror.roleId}}</td>
-        </tr>
+        <!-- Gender -->
+        <div style="margin-bottom: 15px;">
+            <label style="display: inline-block; width: 155px;">
+                Gender <span style="color: red">*</span>
+            </label>
+            <select name="gender" [(ngModel)]="form.data.gender"
+                style="width: 69%; padding: 8px; border: 1px solid #ccc;
+                       border-radius: 4px;">
+                <option value="undefined">------------Select------------</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+            <div style="color: red; font-size: 13px; margin-left: 160px;">
+                {{form.inputerror.gender}}
+            </div>
+        </div>
 
-        <tr>
-            <th align="left">Mobile<span style="color: red">*</span></th>
-            <td><input type="text" name="phone" [(ngModel)]="form.data.phone" maxlength="10" placeholder="Enter Mobile No."></td>
-            <td style="position: fixed; color: red;">{{form.inputerror.phone}}</td>
-        </tr>
+        <!-- Role -->
+        <div style="margin-bottom: 15px;">
+            <label style="display: inline-block; width: 155px;">
+                Role <span style="color: red">*</span>
+            </label>
+            <select name="roleId" [(ngModel)]="form.data.roleId"
+                style="width: 69%; padding: 8px; border: 1px solid #ccc;
+                       border-radius: 4px;">
+                <option value="undefined">------------Select------------</option>
+                <option *ngFor="let obj of form.preload.roleList"
+                    [value]="obj.key">{{obj.value}}</option>
+            </select>
+            <div style="color: red; font-size: 13px; margin-left: 160px;">
+                {{form.inputerror.roleId}}
+            </div>
+        </div>
 
-        <tr>
-            <th align="left">Alternate Mobile<span style="color: red">*</span></th>
-            <td><input type="text" name="alternateMobile" [(ngModel)]="form.data.alternateMobile" maxlength="10" placeholder="Enter Alternate Mobile No."></td>
-            <td style="position: fixed; color: red;">{{form.inputerror.alternateMobile}}</td>
-        </tr>
+        <!-- Mobile -->
+        <div style="margin-bottom: 15px;">
+            <label style="display: inline-block; width: 155px;">
+                Mobile <span style="color: red">*</span>
+            </label>
+            <input type="text" name="phone"
+                [(ngModel)]="form.data.phone"
+                maxlength="10"
+                placeholder="Enter Mobile No."
+                style="width: 65%; padding: 8px; border: 1px solid #ccc;
+                       border-radius: 4px;">
+            <div style="color: red; font-size: 13px; margin-left: 160px;">
+                {{form.inputerror.phone}}
+            </div>
+        </div>
 
-        <tr>
-            <th align="left">Status<span style="color: red">*</span></th>
-            <td>
-                <select name="status" [(ngModel)]="form.data.status" style="width: 170px;">
-                    <option value="undefined">------------Select------------</option>
-                    <option value="Active">Active</option>
-                    <option value="Inactive">Inactive</option>
-                </select>
-            </td>
-            <td style="position: fixed; color: red;">{{form.inputerror.status}}</td>
-        </tr>
+        <!-- Alternate Mobile -->
+        <div style="margin-bottom: 15px;">
+            <label style="display: inline-block; width: 155px;">
+                Alternate Mobile <span style="color: red">*</span>
+            </label>
+            <input type="text" name="alternateMobile"
+                [(ngModel)]="form.data.alternateMobile"
+                maxlength="10"
+                placeholder="Enter Alternate Mobile No."
+                style="width: 65%; padding: 8px; border: 1px solid #ccc;
+                       border-radius: 4px;">
+            <div style="color: red; font-size: 13px; margin-left: 160px;">
+                {{form.inputerror.alternateMobile}}
+            </div>
+        </div>
 
-        <tr></tr>
+        <!-- Status -->
+        <div style="margin-bottom: 20px;">
+            <label style="display: inline-block; width: 155px;">
+                Status <span style="color: red">*</span>
+            </label>
+            <select name="status" [(ngModel)]="form.data.status"
+                style="width: 69%; padding: 8px; border: 1px solid #ccc;
+                       border-radius: 4px;">
+                <option value="undefined">------------Select------------</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+            <div style="color: red; font-size: 13px; margin-left: 160px;">
+                {{form.inputerror.status}}
+            </div>
+        </div>
 
-        <tr>
-            <th></th>
-            <td align="left" colspan="2">
-                <button (click)="submit()">save</button> &nbsp;
-                <button (click)="forward('/userlist')">list</button>
-            </td>
-        </tr>
-    </table>
+        <!-- Buttons -->
+        <div style="text-align: center;">
+            <button (click)="submit()"
+                style="background: #1976d2; color: white; padding: 10px 25px;
+                       border: none; border-radius: 5px; cursor: pointer;">
+                Save
+            </button>
+
+            &nbsp;
+
+            <button (click)="forward('/userlist')"
+                style="background: #757575; color: white; padding: 10px 25px;
+                       border: none; border-radius: 5px; cursor: pointer;">
+                List
+            </button>
+        </div>
+
+    </form>
+
 </div>
-

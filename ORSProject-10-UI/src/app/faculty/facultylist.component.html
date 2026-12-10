@@ -1,0 +1,155 @@
+
+<div align="center"
+    style="background: #f5f7fa; margin: 20px auto; padding: 20px;
+           border-radius: 8px; box-shadow: 0 2px 10px #ccc;">
+
+    <h1 align="center" style="margin-bottom: 15px; color: navy;">
+        Faculty List
+    </h1>
+
+    <!-- Response Message -->
+    <div style="height: 25px;">
+        <span *ngIf="!form.error && form.message" style="color: green;">
+            {{form.message}}
+        </span>
+
+        <span *ngIf="form.error && form.message" style="color: red;">
+            {{form.message}}
+        </span>
+    </div>
+
+    <!-- Search Section -->
+    <div style="background: white; padding: 15px; margin-bottom: 20px;
+                border-radius: 6px; box-shadow: 0 1px 5px #ddd;">
+
+        <input type="text"
+               [(ngModel)]="form.searchParams.firstName"
+               placeholder="First Name"
+               style="padding: 8px; margin: 5px; border: 1px solid #ccc;
+                      border-radius: 4px;">
+
+        <input type="text"
+               [(ngModel)]="form.searchParams.lastName"
+               placeholder="Last Name"
+               style="padding: 8px; margin: 5px; border: 1px solid #ccc;
+                      border-radius: 4px;">
+
+        <input type="text"
+               [(ngModel)]="form.searchParams.email"
+               placeholder="Email"
+               style="padding: 8px; margin: 5px; border: 1px solid #ccc;
+                      border-radius: 4px;">
+
+        <button (click)="search()"
+                style="padding: 8px 18px; margin: 5px;
+                       background: #1976d2; color: white;
+                       border: none; border-radius: 4px; cursor: pointer;">
+            Search
+        </button>
+
+        <button (click)="reset()"
+                style="padding: 8px 18px; margin: 5px;
+                       background: #757575; color: white;
+                       border: none; border-radius: 4px; cursor: pointer;">
+            Reset
+        </button>
+    </div>
+
+    <!-- Faculty Table -->
+    <div style="overflow-x: auto; background: white; border-radius: 6px;">
+
+        <table width="100%" border="1"
+               style="border-collapse: collapse; text-align: center;">
+
+            <thead style="background: #e1e6f1e3;">
+                <tr>
+                    <th style="padding: 10px;">
+                        <input type="checkbox"
+                               [(ngModel)]="isMasterSel"
+                               (change)="checkUncheckAll($event)">
+                    </th>
+
+                    <th style="padding: 10px;">S.No</th>
+                    <th style="padding: 10px;">First Name</th>
+                    <th style="padding: 10px;">Last Name</th>
+                    <th style="padding: 10px;">Email</th>
+                    <th style="padding: 10px;">Phone No</th>
+                    <th style="padding: 10px;">Qualification</th>
+                    <th style="padding: 10px;">Edit</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let m of form.list; let i = index">
+
+                    <td style="padding: 8px;">
+                        <input type="checkbox"
+                               #checkboxes
+                               (change)="checklistUpdate()"
+                               [id]="m.id"
+                               [value]="isMasterSel">
+                    </td>
+
+                    <td style="padding: 8px;">
+                        {{(form.pageNo*5)+i+1}}
+                    </td>
+
+                    <td style="padding: 8px;">{{m.firstName}}</td>
+                    <td style="padding: 8px;">{{m.lastName}}</td>
+                    <td style="padding: 8px;">{{m.email}}</td>
+                    <td style="padding: 8px;">{{m.phoneNo}}</td>
+                    <td style="padding: 8px;">{{m.qualification}}</td>
+
+                    <td style="padding: 8px;">
+                        <button (click)="forward('/faculty')"
+                                style="padding: 6px 14px;
+                                       background: #1976d2;
+                                       color: white; border: none;
+                                       border-radius: 4px; cursor: pointer;">
+                            Edit
+                        </button>
+                    </td>
+
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div style="margin-top: 20px;"
+         *ngIf="form.list && form.list.length > 0">
+
+        <button (click)="previous()"
+                style="padding: 8px 15px; margin: 5px;
+                       background: #757575; color: white;
+                       border: none; border-radius: 4px; cursor: pointer;">
+            Previous
+        </button>
+
+        <button (click)="deleteMany()"
+                style="padding: 8px 15px; margin: 5px;
+                       background: #d32f2f; color: white;
+                       border: none; border-radius: 4px; cursor: pointer;">
+            Delete
+        </button>
+
+        <button (click)="next()"
+                style="padding: 8px 15px; margin: 5px;
+                       background: #757575; color: white;
+                       border: none; border-radius: 4px; cursor: pointer;">
+            Next
+        </button>
+    </div>
+
+    <div *ngIf="!form.list || form.list.length == 0"
+         style="margin-top: 20px;">
+
+        <button (click)="forward('/faculty')"
+                style="padding: 8px 18px; background: #757575;
+                       color: white; border: none;
+                       border-radius: 4px; cursor: pointer;">
+            Back
+        </button>
+    </div>
+
+</div>

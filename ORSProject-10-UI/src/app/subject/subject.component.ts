@@ -1,25 +1,31 @@
 import { Component } from '@angular/core';
 import { HttpserviceService } from '../httpservice.service';
+import { BaseCtl } from '../base.component';
+import { ServiceLocatorService } from '../service-locator.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-subject',
   templateUrl: './subject.component.html',
   styleUrls: ['./subject.component.css']
 })
-export class SubjectComponent {
-  form:any = {
-    data: {},
-    message: ''
-  }
-  constructor(private httpservice: HttpserviceService) { }
+export class SubjectComponent extends BaseCtl{
+  constructor(public locator: ServiceLocatorService, route:ActivatedRoute) {
+      super(locator.endpoints.SUBJECT, locator, route);
+    }
+  // form:any = {
+  //   data: {},
+  //   message: ''
+  // }
+  // constructor(private httpservice: HttpserviceService) { }
 
-  save() {
-    console.log('Save button clicked');
-    this.httpservice.post('http://localhost:8080/Subject/save', this.form.data, (response: any) => {
-      console.log('Response from server:', response);
-      this.form.message = response.result.message;
-    }); 
+  // save() {
+  //   console.log('Save button clicked');
+  //   this.httpservice.post('http://localhost:8080/Subject/save', this.form.data, (response: any) => {
+  //     console.log('Response from server:', response);
+  //     this.form.message = response.result.message;
+  //   }); 
 
-  } 
+  // } 
 
 }
