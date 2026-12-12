@@ -39,8 +39,8 @@ public class StudentDAOImpl extends BaseDAOImpl<StudentDTO> implements StudentDA
 			if (dto.getFirstName() != null && dto.getFirstName().trim().length() > 0) {
 				whereClause.add(builder.like(qRoot.get("firstName"), dto.getFirstName() + "%"));
 			}
-			if (dto.getLastName() != null && dto.getLastName().trim().length() > 0) {
-				whereClause.add(builder.like(qRoot.get("lastName"), dto.getLastName() + "%"));
+			if (dto.getCollegeId() != null && dto.getCollegeId()> 0) {
+				whereClause.add(builder.equal(qRoot.get("collegeId"), dto.getCollegeId()));
 			}
 			if (dto.getEmail() != null && dto.getEmail().trim().length() > 0) {
 				whereClause.add(builder.like(qRoot.get("emailId"), dto.getEmail() + "%"));

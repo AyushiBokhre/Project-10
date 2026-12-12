@@ -37,6 +37,9 @@ public class UserDAOImpl extends BaseDAOImpl<UserDTO> implements UserDAOInt {
 		if (dto.getLoginId() != null && dto.getLoginId().length() > 0) {
 			whereClause.add(builder.like(qRoot.get("loginId"), dto.getLastLogin() + "%"));
 		}
+		if (dto.getRoleId() != null && dto.getRoleId() > 0) {
+			whereClause.add(builder.equal(qRoot.get("roleId"), dto.getRoleId()));
+		}
 		return whereClause;
 	}
 

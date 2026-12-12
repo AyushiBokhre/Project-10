@@ -31,11 +31,13 @@
             <br><br>
 
             Student Name:
-            <input type="text" name="studentName" [(ngModel)]="form.data.studentName"
-                placeholder="Enter Student Name"
-                style="width: 95%; padding: 8px; margin-top: 5px;">
+           <select name="studentId" [(ngModel)]="form.data.studentId"  style="width: 100%; padding: 8px; margin-top: 5px;">
+                    <option value="undefined">------------Select------------</option>
+                    <option *ngFor="let obj of form.preload.studentList" [value]="obj.key">{{obj.value}}</option>
+                </select>
+
             <span style="color: red; font-size: 13px;">
-                {{form.inputerror.studentName}}
+                {{form.inputerror.studentId}}
             </span>
             <br><br>
 
@@ -58,39 +60,27 @@
             <br><br>
 
             Mathematics:
-            <input type="number" name="mathematics" [(ngModel)]="form.data.mathematics"
+            <input type="number" name="maths" [(ngModel)]="form.data.maths"
                 placeholder="Enter Mathematics Marks"
                 style="width: 95%; padding: 8px; margin-top: 5px;">
             <span style="color: red; font-size: 13px;">
-                {{form.inputerror.mathematics}}
+                {{form.inputerror.maths}}
             </span>
             <br><br>
 
-            Total Marks:
-            <input type="number" name="total" [(ngModel)]="form.data.total"
-                placeholder="Enter Total Marks"
-                style="width: 95%; padding: 8px; margin-top: 5px;">
-            <span style="color: red; font-size: 13px;">
-                {{form.inputerror.total}}
-            </span>
-            <br><br>
-
-            Result:
-            <select name="result" [(ngModel)]="form.data.result"
-                style="width: 100%; padding: 8px; margin-top: 5px;">
-                <option value="">Select Result</option>
-                <option value="Pass">Pass</option>
-                <option value="Fail">Fail</option>
-            </select>
-            <span style="color: red; font-size: 13px;">
-                {{form.inputerror.result}}
-            </span>
-            <br><br>
+            
 
             <button (click)="submit()" type="submit"
                 style="background: #1976d2; color: white; padding: 10px 25px;
                        border: none; border-radius: 5px; cursor: pointer;">
                 Save
+            </button>
+              &nbsp;
+
+            <button (click)="forward('/marksheetList')"
+                style="background: #757575; color: white; padding: 10px 25px;
+                       border: none; border-radius: 5px; cursor: pointer;">
+                List
             </button>
 
         </form>

@@ -25,12 +25,13 @@
                         style="padding: 8px; margin: 5px; border: 1px solid #ccc;
                                border-radius: 4px;">&nbsp;
 
-                    <label><b>Last Name: </b></label>
-                    <input type="text" name="lastName"
-                        [(ngModel)]="form.searchParams.lastName"
-                        placeholder="Enter Last Name"
-                        style="padding: 8px; margin: 5px; border: 1px solid #ccc;
-                               border-radius: 4px;">&nbsp;
+                    <label><b>College: </b></label>
+                    <select name="collegeId" [(ngModel)]="form.searchParams.collegeId"
+                        style="width: 165px; padding: 8px; margin: 5px;
+                               border: 1px solid #ccc; border-radius: 4px;">
+                        <option value="undefined">------------Select------------</option>
+                        <option *ngFor="let obj of form.preload.collegeList" [value]="obj.key">{{obj.value}}</option>
+                    </select>&nbsp;
 
                     <label><b>Enrollment No: </b></label>
                     <input type="text" name="enrolNo"
@@ -60,7 +61,7 @@
         <!-- Student Table -->
         <div style="overflow-x: auto; background: white; border-radius: 6px;">
 
-            <table border="1" style="width: 100%; border-collapse: collapse;
+       <table border="1" style="width: 100%; border-collapse: collapse;
                                     text-align: center; border: 1px solid #ccc;">
 
                 <tr style="background-color: #e1e6f1e3; color: #333;">
@@ -98,7 +99,7 @@
                     <td style="padding: 8px;">{{m.collegeName}}</td>
 
                     <td style="padding: 8px;">
-                        <a (click)="forward('/student')"
+                        <a (click)="forward('/student'+'/' + m.id)"
                             style="cursor: pointer; color: #1976d2; text-decoration: none;">
                             Edit
                         </a>

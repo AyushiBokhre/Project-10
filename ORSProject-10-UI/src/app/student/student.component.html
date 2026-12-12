@@ -22,8 +22,7 @@
         <form>
 
             First Name:
-            <input type="text" name="firstName" [(ngModel)]="form.data.firstName"
-                placeholder="Enter First Name"
+            <input type="text" name="firstName" [(ngModel)]="form.data.firstName" placeholder="Enter First Name"
                 style="width: 95%; padding: 8px; margin-top: 5px;">
             <span style="color: red; font-size: 13px;">
                 {{form.inputerror.firstName}}
@@ -31,8 +30,7 @@
             <br><br>
 
             Last Name:
-            <input type="text" name="lastName" [(ngModel)]="form.data.lastName"
-                placeholder="Enter Last Name"
+            <input type="text" name="lastName" [(ngModel)]="form.data.lastName" placeholder="Enter Last Name"
                 style="width: 95%; padding: 8px; margin-top: 5px;">
             <span style="color: red; font-size: 13px;">
                 {{form.inputerror.lastName}}
@@ -40,8 +38,7 @@
             <br><br>
 
             Email:
-            <input type="email" name="email" [(ngModel)]="form.data.email"
-                placeholder="Enter Email"
+            <input type="email" name="email" [(ngModel)]="form.data.email" placeholder="Enter Email"
                 style="width: 95%; padding: 8px; margin-top: 5px;">
             <span style="color: red; font-size: 13px;">
                 {{form.inputerror.email}}
@@ -49,8 +46,7 @@
             <br><br>
 
             Mobile No:
-            <input type="text" name="phoneNo" [(ngModel)]="form.data.phoneNo"
-                placeholder="Enter Mobile Number"
+            <input type="text" name="phoneNo" [(ngModel)]="form.data.phoneNo" placeholder="Enter Mobile Number"
                 style="width: 95%; padding: 8px; margin-top: 5px;">
             <span style="color: red; font-size: 13px;">
                 {{form.inputerror.phoneNo}}
@@ -58,8 +54,7 @@
             <br><br>
 
             Enroll No:
-            <input type="text" name="enrolNo" [(ngModel)]="form.data.enrolNo"
-                placeholder="Enter Enroll Number"
+            <input type="text" name="enrolNo" [(ngModel)]="form.data.enrolNo" placeholder="Enter Enroll Number"
                 style="width: 95%; padding: 8px; margin-top: 5px;">
             <span style="color: red; font-size: 13px;">
                 {{form.inputerror.enrolNo}}
@@ -75,18 +70,25 @@
             <br><br>
 
             College:
-            <input type="text" name="collegeId" [(ngModel)]="form.data.collegeId"
-                placeholder="Enter College ID"
-                style="width: 95%; padding: 8px; margin-top: 5px;">
-            <span style="color: red; font-size: 13px;">
-                {{form.inputerror.collegeId}}
+
+            <select name="collegeId" [(ngModel)]="form.searchParams.collegeId" style="width: 100%; padding: 8px; margin-top: 5px;">
+                <option value="undefined">------------Select------------</option>
+                <option *ngFor="let obj of form.preload.collegeList" [value]="obj.key">{{obj.value}}</option>
+            </select>
+             <span style="color: red; font-size: 13px;">
+            {{form.inputerror.collegeId}}
             </span>
             <br><br>
 
-            <button (click)="save()" type="submit"
-                style="background: #1976d2; color: white; padding: 10px 25px;
+            <button (click)="submit()" type="submit" style="background: #1976d2; color: white; padding: 10px 25px;
                        border: none; border-radius: 5px; cursor: pointer;">
                 Save
+            </button>
+            &nbsp;
+
+            <button (click)="forward('/studentList')" style="background: #757575; color: white; padding: 10px 25px;
+                       border: none; border-radius: 5px; cursor: pointer;">
+                List
             </button>
 
         </form>

@@ -22,8 +22,7 @@
         <form>
 
             Subject Name:
-            <input type="text" name="name" [(ngModel)]="form.data.name"
-                placeholder="Enter Subject Name"
+            <input type="text" name="name" [(ngModel)]="form.data.name" placeholder="Enter Subject Name"
                 style="width: 95%; padding: 8px; margin-top: 5px;">
 
             <span style="color: red; font-size: 13px;">
@@ -32,8 +31,7 @@
             <br><br>
 
             Description:
-            <textarea name="description" [(ngModel)]="form.data.description"
-                placeholder="Enter Description"
+            <textarea name="description" [(ngModel)]="form.data.description" placeholder="Enter Description"
                 style="width: 95%; padding: 8px; margin-top: 5px;"></textarea>
 
             <span style="color: red; font-size: 13px;">
@@ -43,21 +41,25 @@
 
             Course:
             <select name="courseId" [(ngModel)]="form.data.courseId" style="width: 170px;">
-                    <option value="undefined">------------Select------------</option>
-                    <option *ngFor="let obj of form.preload.courseList" [value]="obj.key">{{obj.value}}</option>
-                </select>
+                <option value="undefined">------------Select------------</option>
+                <option *ngFor="let obj of form.preload.courseList" [value]="obj.key">{{obj.value}}</option>
+            </select>
 
             <span style="color: red; font-size: 13px;">
                 {{form.inputerror.courseId}}
             </span>
             <br><br>
 
-            <button (click)="submit()" type="submit"
-                style="background: #1976d2; color: white; padding: 10px 25px;
+            <button (click)="submit()" type="submit" style="background: #1976d2; color: white; padding: 10px 25px;
                        border: none; border-radius: 5px; cursor: pointer;">
                 Save
             </button>
+            &nbsp;
 
+            <button (click)="forward('/subjectList')" style="background: #757575; color: white; padding: 10px 25px;
+                       border: none; border-radius: 5px; cursor: pointer;">
+                List
+            </button>
         </form>
 
     </div>

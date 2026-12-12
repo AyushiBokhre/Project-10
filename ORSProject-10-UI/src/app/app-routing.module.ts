@@ -22,6 +22,11 @@ import { TimetablelistComponent } from './timetable/timetalelist.component';
 
 const routes: Routes = [
   {
+    path: '',
+    redirectTo: '/welcome',
+    pathMatch: 'full'
+  },
+  {
     path: 'welcome',
     component: WelcomeComponent
   },
@@ -62,6 +67,43 @@ const routes: Routes = [
     component: FacultyComponent
   },
   {
+    path: 'role/:id',
+    component: RoleComponent
+  },
+  {
+    path: 'user/:id',
+    component: UserComponent
+  },
+  {
+    path: 'college/:id',
+    component: CollegeComponent
+  },
+  {
+    path: 'student/:id',
+    component: StudentComponent
+  },
+  {
+    path: 'marksheet/:id',
+    component: MarksheetComponent
+  },
+  {
+    path: 'course/:id',
+    component: CourseComponent
+  },
+  {
+    path: 'subject/:id',
+    component: SubjectComponent
+  },
+  {
+    path: 'timetable/:id',
+    component: TimetableComponent
+  },
+  {
+    path: 'faculty/:id',
+    component: FacultyComponent
+  },
+  
+  {
     path: 'userList',
     component: UserlistComponent
   },
@@ -96,14 +138,7 @@ const routes: Routes = [
    {
     path: 'timetableList',
     component: TimetablelistComponent
-   }
-
-
-
-
-
-
-];
+   }];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
