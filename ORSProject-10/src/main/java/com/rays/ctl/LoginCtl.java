@@ -1,5 +1,7 @@
 package com.rays.ctl;
 
+import java.util.HashMap;
+
 import javax.servlet.http.HttpSession;
 import javax.validation.Valid;
 
@@ -16,16 +18,23 @@ import com.rays.common.ORSResponse;
 import com.rays.common.UserContext;
 import com.rays.config.JWTUtil;
 import com.rays.dto.UserDTO;
+import com.rays.form.ForgetPasswordForm;
 import com.rays.form.LoginForm;
 //import com.rays.form.ForgetPasswordForm;
 //import com.rays.form.LoginForm;
 import com.rays.form.UserForm;
+import com.rays.form.UserRegistrationForm;
+import com.rays.service.EmailService;
 //import com.rays.form.UserRegistrationForm;
 import com.rays.service.UserServiceInt;
+import com.rays.util.EmailBuilder;
+import com.rays.util.EmailMessage;
 
 @RestController
 @RequestMapping(value = "Auth")
 public class LoginCtl extends BaseCtl<UserForm, UserDTO, UserServiceInt> {
+	@Autowired
+	private EmailService emailService;
 
 	@Autowired
 	private JWTUtil jwtUtil;
@@ -62,42 +71,70 @@ public class LoginCtl extends BaseCtl<UserForm, UserDTO, UserServiceInt> {
 		return res;
 	}
 
-//	@PostMapping("signUp")
-//	public ORSResponse signUp(@RequestBody @Valid UserRegistrationForm form, BindingResult bindingResult) {
-//
-//		ORSResponse res = validate(bindingResult);
-//
-//		if (!res.isSuccess()) {
-//			return res;
-//		}
-//
-//		UserDTO dto = baseService.findByLoginId(form.getLoginId(), userContext);
-//
-//		if (dto != null) {
-//			res.setSuccess(false);
-//			res.addMessage("Login Id already exists");
-//			return res;
-//		}
-//
-//		dto = new UserDTO();
-//		dto.setFirstName(form.getFirstName());
-//		dto.setLastName(form.getLastName());
-//		dto.setLoginId(form.getLoginId());
-//		dto.setPassword(form.getPassword());
-//		dto.setDob(form.getDob());
-//		dto.setGender(form.getGender());
-//		dto.setPhone(form.getPhone());
-//
-//		dto.setStatus("Inactive");
-//		dto.setRoleId(2L);
-//
-//		baseService.register(dto, userContext);
-//
-//		res.setSuccess(true);
-//		res.addMessage("User has been registered successfully..!!");
-//		return res;
-//	}
-//
+	@PostMapping("signUp")
+	public ORSResponse signUp(@RequestBody @Valid UserRegistrationForm form, BindingResult bindingResult) {
+
+		ORSResponse res = validate(bindingResult);
+
+		if (!res.isSuccess()) {
+			return res;
+		}
+
+		UserDTO dto = baseService.findByLoginId(form.getLoginId(), userContext);
+
+		if (dto != null) {
+			res.setSuccess(false);
+			res.addMessage("Login Id already exists");
+			return res;
+		}
+
+		dto = new UserDTO();
+		dto.setFirstName(form.getFirstName());
+		dto.setLastName(form.getLastName());
+		dto.setLoginId(form.getLoginId());
+		dto.setPassword(form.getPassword());
+		dto.setDob(form.getDob());
+		dto.setGender(form.getGender());
+		dto.setPhone(form.getPhone());
+
+		dto.setStatus("Inactive");
+		dto.setRoleId(2L);
+
+		baseService.register(dto, userContext);
+
+		// Prepare email data
+		HashMap<String, String> map = new HashMap<>();
+
+		map.put("firstName", dto.getFirstName());
+		map.put("lastName", dto.getLastName());
+		map.put("loginId", dto.getLoginId());
+		map.put("password", dto.getPassword());
+
+		// Generate email content
+		String message = EmailBuilder.getUserRegistrationMessage(map);
+
+		// Prepare email
+		EmailMessage email = new EmailMessage();
+
+		email.setTo(dto.getLoginId());
+		email.setSubject("Welcome to Rays Technologies");
+		email.setMessage(message);
+		email.setMessageType(EmailMessage.HTML_MSG);
+
+		// Send welcome email
+		try {
+			emailService.sendEmail(email);
+			res.addMessage("Welcome email sent successfully.");
+		} catch (Exception e) {
+			res.addMessage("Registration successful, but email could not be sent.");
+		}
+
+		res.setSuccess(true);
+		res.addMessage("User has been registered successfully.");
+
+		return res;
+	}
+
 	@GetMapping("logout")
 	public ORSResponse logout(HttpSession session) throws Exception {
 
@@ -110,26 +147,47 @@ public class LoginCtl extends BaseCtl<UserForm, UserDTO, UserServiceInt> {
 		return res;
 	}
 
-//	@PostMapping("forgetPassword")
-//	public ORSResponse forgetPassword(@RequestBody @Valid ForgetPasswordForm form, BindingResult bindingResult) {
-//
-//		ORSResponse res = validate(bindingResult);
-//
-//		if (!res.isSuccess()) {
-//			return res;
-//		}
-//
-//		UserDTO fDto = baseService.forgotPassword(form.getLoginId());
-//
-//		if (fDto == null) {
-//			res.setSuccess(false);
-//			res.addMessage("LoginId / Email not found.");
-//			return res;
-//		} else {
-//			res.setSuccess(true);
-//			res.addMessage("Hello " + fDto.getFirstName() + " " + fDto.getLastName()
-//					+ "..! Your password has been sent on your email.");
-//		}
-//		return res;
-//	}
+	@PostMapping("forgetPassword")
+	public ORSResponse forgetPassword(@RequestBody @Valid ForgetPasswordForm form, BindingResult bindingResult) {
+
+		ORSResponse res = validate(bindingResult);
+
+		if (!res.isSuccess()) {
+			return res;
+		}
+
+		UserDTO fDto = baseService.forgotPassword(form.getLoginId());
+
+		// Prepare email data
+		HashMap<String, String> map = new HashMap<>();
+
+		map.put("firstName", fDto.getFirstName());
+		map.put("lastName", fDto.getLastName());
+		map.put("loginId", fDto.getLoginId());
+		map.put("password", fDto.getPassword());
+
+		// Generate email content
+		String message = EmailBuilder.getForgetPasswordMessage(map);
+
+		// Prepare email
+		EmailMessage email = new EmailMessage();
+
+		email.setTo(fDto.getLoginId());
+		email.setSubject("Welcome to Rays Technologies");
+		email.setMessage(message);
+		email.setMessageType(EmailMessage.HTML_MSG);
+
+		// Send welcome email
+		try {
+			emailService.sendEmail(email);
+			res.addMessage("Welcome email sent successfully.");
+		} catch (Exception e) {
+			res.addMessage("Registration successful, but email could not be sent.");
+		}
+
+		res.setSuccess(true);
+		res.addMessage("User has been registered successfully.");
+
+		return res;
+	}
 }

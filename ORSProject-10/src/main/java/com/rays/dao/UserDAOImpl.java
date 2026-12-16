@@ -18,7 +18,10 @@ import com.rays.dto.UserDTO;
 @Repository
 public class UserDAOImpl extends BaseDAOImpl<UserDTO> implements UserDAOInt {
 	@Autowired
-	RoleDAOInt roleDao;
+	public RoleDAOInt roleDao;
+
+	@Autowired
+	public AttachmentDAO attachmentDao;
 
 
 	@Override
@@ -52,6 +55,10 @@ public class UserDAOImpl extends BaseDAOImpl<UserDTO> implements UserDAOInt {
 		if (dto.getId() != null && dto.getId() > 0) {
 			UserDTO userData = findByPK(dto.getId(), userContext);
 			dto.setLastLogin(userData.getLastLogin());
+		}
+		if (dto.getId() != null && dto.getId() > 0) {
+			UserDTO userData = findByPK(dto.getId(),userContext);
+			dto.setImageId(userData.getImageId());
 		}
 	}
 }

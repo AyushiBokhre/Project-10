@@ -1,6 +1,6 @@
 package com.rays.common;
 
-public interface DropDownList {
+public interface DropdownList {
 	public String getKey();
 	public String getValue();
 

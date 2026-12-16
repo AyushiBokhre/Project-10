@@ -13,7 +13,8 @@ export class NavbarComponent {
   endpoint = "http://localhost:8080/Auth/";
 
   form: any = {
-    data: {}
+    data: {},
+    message: '',
   }
 
   constructor(private translate: TranslateService, private httpService: HttpServiceService, private router: Router, private servicelocator: ServiceLocatorService) {
@@ -42,7 +43,9 @@ export class NavbarComponent {
     var _self = this;
     this.httpService.get(this.endpoint + 'logout', function (res: any) {
       localStorage.clear();
-      _self.router.navigateByUrl('login')
+      
+      // _self.form.message = res.result.message;
+      _self.router.navigateByUrl('login?message=' + res.result.message);
     });
   }
 

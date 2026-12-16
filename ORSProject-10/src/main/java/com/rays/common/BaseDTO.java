@@ -10,7 +10,7 @@ import javax.persistence.MappedSuperclass;
 import org.hibernate.annotations.GenericGenerator;
 
 @MappedSuperclass
-public abstract class BaseDTO implements DropDownList {
+public abstract class BaseDTO implements DropdownList {
 	
 	@Id
 	@GeneratedValue(generator = "raysPk")

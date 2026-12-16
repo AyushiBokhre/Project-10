@@ -19,7 +19,7 @@ public class UserServiceImpl extends BaseServiceImpl<UserDTO, UserDAOInt> implem
 	public UserDTO findByLoginId(String login, UserContext userContext) {
 		return baseDao.findByUniqueKey("loginId", login, userContext);
 	}
-
+	
 	@Override
 	public UserDTO register(UserDTO dto, UserContext userContext) {
 

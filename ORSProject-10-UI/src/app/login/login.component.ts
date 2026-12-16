@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { HttpServiceService } from '../http-service.service';
 
 @Component({
@@ -17,7 +17,10 @@ export class LoginComponent {
     inputerror: {},
   };
 
-  constructor(private httpService: HttpServiceService, private router: Router) {
+  constructor(private activatedRoute: ActivatedRoute, private httpService: HttpServiceService, private router: Router) {
+    this.activatedRoute.queryParams.subscribe(params => {
+      this.form.message = params['message'] || '';
+    });
   }
 
   signIn() {
@@ -43,7 +46,7 @@ export class LoginComponent {
         localStorage.setItem("lname", res.result.lname);
         localStorage.setItem("userId", res.result.data.id);
         localStorage.setItem('token', 'Bearer ' + res.result.token)
-        _self.router.navigateByUrl('dashboard');
+        _self.router.navigateByUrl('welcome');
       }
     });
   }

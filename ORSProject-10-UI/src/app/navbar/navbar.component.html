@@ -89,6 +89,8 @@
             <a routerLink="/marksheet" style="color:white; text-decoration:none; padding:9px 12px;">Marksheet</a>
             <a routerLink="/marksheetList" style="color:white; text-decoration:none; padding:9px 12px;">Marksheet
                 List</a>
+            
+                <a routerLink="/changePassword" style="color:white; text-decoration:none; padding:9px 12px;">Change Password</a>
 
             <a (click)="logout()" style="color: #ff8a80; text-decoration:none; padding:9px 12px; cursor:pointer;">
                 Logout
@@ -99,8 +101,8 @@
         <a *ngIf="!isLogin()" routerLink="/login" style="color:white; text-decoration:none; padding:9px 12px;">
             {{ 'Links.Login' | translate }}
         </a>
-        <a *ngIf="!isLogin()" routerLink="/login" style="color:white; text-decoration:none; padding:9px 12px;">
-            {{ 'Links.Login' | translate }}
+        <a *ngIf="!isLogin()" routerLink="/signup" style="color:white; text-decoration:none; padding:9px 12px;">
+            {{ 'Links.SignUp' | translate }}
         </a>
 
     </div>

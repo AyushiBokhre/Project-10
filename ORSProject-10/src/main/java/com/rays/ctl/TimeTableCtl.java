@@ -8,40 +8,32 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.rays.common.BaseCtl;
-import com.rays.common.DropDownList;
 import com.rays.common.ORSResponse;
 import com.rays.dto.CourseDTO;
 import com.rays.dto.SubjectDTO;
-import com.rays.dto.SubjectDTO;
 import com.rays.dto.TimeTableDTO;
 import com.rays.form.TimeTableForm;
-import com.rays.service.CourseServiceImpl;
-import com.rays.service.SubjectServiceImpl;
+import com.rays.service.CourseServiceInt;
+import com.rays.service.SubjectServiceInt;
 import com.rays.service.TimeTableServiceInt;
 
 @RestController
-@RequestMapping(value="TimeTable")
+@RequestMapping(value = "TimeTable")
 public class TimeTableCtl extends BaseCtl<TimeTableForm, TimeTableDTO, TimeTableServiceInt> {
-	@Autowired
-	CourseServiceImpl courseService;
 	
 	@Autowired
-	SubjectServiceImpl subjectService;
+	private CourseServiceInt courseService;
+	
+	@Autowired
+	private SubjectServiceInt subjectService;
 	
 	@GetMapping("preload")
 	public ORSResponse preload() {
-		ORSResponse res = new ORSResponse(true);
-		CourseDTO courseDto = new CourseDTO();
-		// dto.setStatus(RoleDTO.ACTIVE);
-		List<DropDownList> courseList = courseService.search(courseDto, userContext);
-		res.addResult("courseList", courseList);
-		
-		SubjectDTO subjectDto = new SubjectDTO();
-		// dto.setStatus(RoleDTO.ACTIVE);
-		List<DropDownList> subjectList = subjectService.search(subjectDto, userContext);
-		res.addResult("subjectList", subjectList);
-		return res;
+	ORSResponse res = new ORSResponse(true);
+	List<CourseDTO> list = courseService.search(new CourseDTO(), userContext);
+	List<SubjectDTO> list1= subjectService.search(new SubjectDTO(), userContext);
+	res.addResult("courseList", list);
+	res.addResult("subjectList", list1);
+	return res;
 	}
-	
-
 }

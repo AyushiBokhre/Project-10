@@ -20,6 +20,9 @@ import { MarksheetlistComponent } from './marksheet/marksheetlist.component';
 import { FacultylistComponent } from './faculty/facultylist.component';
 import { TimetablelistComponent } from './timetable/timetalelist.component';
 import { LoginComponent } from './login/login.component';
+import { SignupComponent } from './login/signup.component';
+import { ForgetpasswordComponent } from './login/forgetpassword.component';
+import { ChangepasswordComponent } from './user/changepassword.component';
 
 const routes: Routes = [
   {
@@ -34,6 +37,18 @@ const routes: Routes = [
   {
     path: 'login',
     component: LoginComponent
+  },
+  {
+    path: 'signup',
+    component: SignupComponent
+  },
+  {
+    path: 'forgetpassword',
+    component: ForgetpasswordComponent
+  },
+  {
+    path: 'changePassword',
+    component: ChangepasswordComponent
   },
   {
     path: 'logout',

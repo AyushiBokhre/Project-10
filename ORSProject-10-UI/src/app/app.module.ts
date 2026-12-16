@@ -38,6 +38,9 @@ import { TimetablelistComponent } from './timetable/timetalelist.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { FooterComponent } from './footer/footer.component';
 import { LoginComponent } from './login/login.component';
+import { SignupComponent } from './login/signup.component';
+import { ForgetpasswordComponent } from './login/forgetpassword.component';
+import { ChangepasswordComponent } from './user/changepassword.component';
 
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -68,7 +71,10 @@ export function HttpLoaderFactory(http: HttpClient) {
     TimetablelistComponent,
     NavbarComponent,
     FooterComponent,
-    LoginComponent
+    LoginComponent,
+    SignupComponent,
+    ForgetpasswordComponent,
+    ChangepasswordComponent
   ],
 
   imports: [

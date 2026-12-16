@@ -78,26 +78,12 @@
             "Mobile": "मोबाइल नंबर दर्ज करें",
             "AlternateMobile": "वैकल्पिक मोबाइल नंबर दर्ज करें"
         },
-        "Navbar": {
-            "User": "उपयोगकर्ता",
-            "UserList": "उपयोगकर्ता सूची",
-            "Role": "भूमिका",
-            "RoleList": "भूमिका सूची",
-            "College": "महाविद्यालय",
-            "CollegeList": "महाविद्यालय सूची",
-            "Student": "छात्र",
-            "StudentList": "छात्र सूची",
-            "Course": "पाठ्यक्रम",
-            "CourseList": "पाठ्यक्रम सूची",
-            "Subject": "विषय",
-            "SubjectList": "विषय सूची",
-            "Faculty": "शिक्षक",
-            "FacultyList": "शिक्षक सूची",
-            "TimeTable": "समय सारणी",
-            "TimeTableList": "समय सारणी सूची",
-            "Marksheet": "अंकसूची",
-            "MarksheetList": "अंकसूची सूची",
-            "Login": "लॉगिन"
+        "SelectOptions": {
+            "Select": "------------चुनें------------",
+            "Male": "पुरुष",
+            "Female": "महिला",
+            "Active": "सक्रिय",
+            "Inactive": "निष्क्रिय"
         },
         "Buttons": {
             "Save": "सहेजें",
