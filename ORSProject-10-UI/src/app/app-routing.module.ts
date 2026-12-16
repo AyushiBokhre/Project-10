@@ -19,6 +19,7 @@ import { CourselistComponent } from './course/courselist.component';
 import { MarksheetlistComponent } from './marksheet/marksheetlist.component';
 import { FacultylistComponent } from './faculty/facultylist.component';
 import { TimetablelistComponent } from './timetable/timetalelist.component';
+import { LoginComponent } from './login/login.component';
 
 const routes: Routes = [
   {
@@ -29,6 +30,14 @@ const routes: Routes = [
   {
     path: 'welcome',
     component: WelcomeComponent
+  },
+  {
+    path: 'login',
+    component: LoginComponent
+  },
+  {
+    path: 'logout',
+    component: LoginComponent
   },
   {
     path: 'role',
@@ -102,7 +111,7 @@ const routes: Routes = [
     path: 'faculty/:id',
     component: FacultyComponent
   },
-  
+
   {
     path: 'userList',
     component: UserlistComponent
@@ -118,27 +127,27 @@ const routes: Routes = [
   {
     path: 'studentList',
     component: StudentlistComponent
-   },
-   {
+  },
+  {
     path: 'subjectList',
     component: SubjectlistComponent
-   },
-{
+  },
+  {
     path: 'courseList',
     component: CourselistComponent
-   },
-   {
+  },
+  {
     path: 'marksheetList',
     component: MarksheetlistComponent
-   },
-   {
+  },
+  {
     path: 'facultyList',
     component: FacultylistComponent
-   },
-   {
+  },
+  {
     path: 'timetableList',
     component: TimetablelistComponent
-   }];
+  }];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

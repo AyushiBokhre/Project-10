@@ -1,48 +1,108 @@
-
-<nav style="background:#263238; padding: 12px 20px;
-            display: flex; flex-wrap: wrap; align-items: center;
-            justify-content: space-between;">
+<nav style="
+    background: #263238;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+">
 
     <!-- Logo -->
-    <div style="color: white; font-size: 22px;
-                font-weight: bold; margin: 8px;">
+    <div style="
+        color: white;
+        font-size: 23px;
+        font-weight: bold;
+        padding: 8px;
+    ">
         ORS Project
     </div>
 
-    <!-- Navigation Links -->
-    <div style="display: flex; flex-wrap: wrap;
-                align-items: center; gap: 5px;">
+    <!-- Greeting and Language -->
+    <div style="
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    ">
 
-         <!-- <a routerLink="/welcome" style="color:white; text-decoration:none; padding:10px 12px;"></a> -->
+        <span *ngIf="isLogin()" style="color: white;">
+            <b>{{ 'Greetings.HiUser' | translate:{name: form.data.fname, role: form.data.role} }}</b>
+        </span>
 
-        <a routerLink="/user" style="color:white; text-decoration:none; padding:10px 12px;">User</a>
-        <a routerLink="/userList" style="color:white; text-decoration:none; padding:10px 12px;">User List</a>
+        <span *ngIf="!isLogin()" style="color: white;">
+            {{ 'Greetings.HiGuest' | translate }}
+        </span>
 
-        <a routerLink="/role" style="color:white; text-decoration:none; padding:10px 12px;">Role</a>
-        <a routerLink="/roleList" style="color:white; text-decoration:none; padding:10px 12px;">Role List</a>
-
-        <a routerLink="/college" style="color:white; text-decoration:none; padding:10px 12px;">College</a>
-        <a routerLink="/collegeList" style="color:white; text-decoration:none; padding:10px 12px;">College List</a>
-
-        <a routerLink="/student" style="color:white; text-decoration:none; padding:10px 12px;">Student</a>
-        <a routerLink="/studentList" style="color:white; text-decoration:none; padding:10px 12px;">Student List</a>
-
-        <a routerLink="/course" style="color:white; text-decoration:none; padding:10px 12px;">Course</a>
-        <a routerLink="/courseList" style="color:white; text-decoration:none; padding:10px 12px;">Course List</a>
-
-        <a routerLink="/subject" style="color:white; text-decoration:none; padding:10px 12px;">Subject</a>
-        <a routerLink="/subjectList" style="color:white; text-decoration:none; padding:10px 12px;">Subject List</a>
-
-        <a routerLink="/faculty" style="color:white; text-decoration:none; padding:10px 12px;">Faculty</a>
-        <a routerLink="/facultyList" style="color:white; text-decoration:none; padding:10px 12px;">Faculty List</a>
-
-        <a routerLink="/timetable" style="color:white; text-decoration:none; padding:10px 12px;">TimeTable</a>
-        <a routerLink="/timetableList" style="color:white; text-decoration:none; padding:10px 12px;">TimeTable List</a>
-
-        <a routerLink="/marksheet" style="color:white; text-decoration:none; padding:10px 12px;">Marksheet</a>
-        <a routerLink="/marksheetList" style="color:white; text-decoration:none; padding:10px 12px;">Marksheet List</a>
-
-         <!-- <a routerLink="/logout" style="color:white; text-decoration:none; padding:10px 12px;">Logout</a> -->
+        <select #locale (change)="changeLocale(locale.value)" style="
+                padding: 7px 10px;
+                border-radius: 5px;
+                border: none;
+                cursor: pointer;
+            ">
+            <option value="0">{{ 'LocaleSelect.Select' | translate }}</option>
+            <option value="en">{{ 'LocaleSelect.English' | translate }}</option>
+            <option value="hi">{{ 'LocaleSelect.Hindi' | translate }}</option>
+        </select>
 
     </div>
+
+    <!-- Navigation Links -->
+    <div style="
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+    ">
+
+        <a routerLink="/welcome" style="color: white; text-decoration: none; padding: 9px 12px;">
+            Welcome
+        </a>
+
+        <ng-container *ngIf="isLogin()">
+
+            <a routerLink="/user" style="color:white; text-decoration:none; padding:9px 12px;">User</a>
+            <a routerLink="/userList" style="color:white; text-decoration:none; padding:9px 12px;">User List</a>
+
+            <a routerLink="/role" style="color:white; text-decoration:none; padding:9px 12px;">Role</a>
+            <a routerLink="/roleList" style="color:white; text-decoration:none; padding:9px 12px;">Role List</a>
+
+            <a routerLink="/college" style="color:white; text-decoration:none; padding:9px 12px;">College</a>
+            <a routerLink="/collegeList" style="color:white; text-decoration:none; padding:9px 12px;">College List</a>
+
+            <a routerLink="/student" style="color:white; text-decoration:none; padding:9px 12px;">Student</a>
+            <a routerLink="/studentList" style="color:white; text-decoration:none; padding:9px 12px;">Student List</a>
+
+            <a routerLink="/course" style="color:white; text-decoration:none; padding:9px 12px;">Course</a>
+            <a routerLink="/courseList" style="color:white; text-decoration:none; padding:9px 12px;">Course List</a>
+
+            <a routerLink="/subject" style="color:white; text-decoration:none; padding:9px 12px;">Subject</a>
+            <a routerLink="/subjectList" style="color:white; text-decoration:none; padding:9px 12px;">Subject List</a>
+
+            <a routerLink="/faculty" style="color:white; text-decoration:none; padding:9px 12px;">Faculty</a>
+            <a routerLink="/facultyList" style="color:white; text-decoration:none; padding:9px 12px;">Faculty List</a>
+
+            <a routerLink="/timetable" style="color:white; text-decoration:none; padding:9px 12px;">TimeTable</a>
+            <a routerLink="/timetableList" style="color:white; text-decoration:none; padding:9px 12px;">TimeTable
+                List</a>
+
+            <a routerLink="/marksheet" style="color:white; text-decoration:none; padding:9px 12px;">Marksheet</a>
+            <a routerLink="/marksheetList" style="color:white; text-decoration:none; padding:9px 12px;">Marksheet
+                List</a>
+
+            <a (click)="logout()" style="color: #ff8a80; text-decoration:none; padding:9px 12px; cursor:pointer;">
+                Logout
+            </a>
+
+        </ng-container>
+
+        <a *ngIf="!isLogin()" routerLink="/login" style="color:white; text-decoration:none; padding:9px 12px;">
+            {{ 'Links.Login' | translate }}
+        </a>
+        <a *ngIf="!isLogin()" routerLink="/login" style="color:white; text-decoration:none; padding:9px 12px;">
+            {{ 'Links.Login' | translate }}
+        </a>
+
+    </div>
+
 </nav>
