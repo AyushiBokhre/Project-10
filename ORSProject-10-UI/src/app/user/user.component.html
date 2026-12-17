@@ -166,6 +166,19 @@
                 {{form.inputerror.alternateMobile}}
             </div>
         </div>
+         <!-- Image -->
+        <div style="margin-bottom: 15px;">
+            <label style="display: inline-block; width: 155px;">
+                Image <span style="color: red">*</span>
+            </label>
+            <input type="file" name="imageId" (change)="onFileSelect($event)"
+                accept="image/*"
+                style="width: 65%; padding: 8px; border: 1px solid #ccc;
+                       border-radius: 4px;">
+            <div style="color: red; font-size: 13px; margin-left: 160px;">
+                {{form.inputerror.image}}
+            </div>
+        </div>
 
         <!-- Status -->
         <div style="margin-bottom: 20px;">
