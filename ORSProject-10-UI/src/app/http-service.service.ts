@@ -37,4 +37,23 @@ export class HttpServiceService {
     }
   }
 
+ downloadReport(url: string, data: any, type: string, callback: any) {
+
+    this.httpClient.post(
+        url + '?type=' + type,
+        data,
+        {
+            responseType: 'blob',
+            withCredentials: true
+        }
+    ).subscribe(
+        (response: Blob) => {
+            callback(response);
+        },
+        (error) => {
+            this.handleError(error);
+        }
+    );
+}
+
 }

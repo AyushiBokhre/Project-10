@@ -60,6 +60,7 @@
         </a>
 
         <ng-container *ngIf="isLogin()">
+             <a (click)="forward()" style="color: white; text-decoration: none; padding: 9px 12px;"><b>My Profile</b></a> |
 
             <a routerLink="/user" style="color:white; text-decoration:none; padding:9px 12px;">User</a>
             <a routerLink="/userList" style="color:white; text-decoration:none; padding:9px 12px;">User List</a>
@@ -90,7 +91,7 @@
             <a routerLink="/marksheetList" style="color:white; text-decoration:none; padding:9px 12px;">Marksheet
                 List</a>
             
-                <a routerLink="/changePassword" style="color:white; text-decoration:none; padding:9px 12px;">Change Password</a>
+            <a routerLink="/changePassword" style="color:white; text-decoration:none; padding:9px 12px;">Change Password</a>
 
             <a (click)="logout()" style="color: #ff8a80; text-decoration:none; padding:9px 12px; cursor:pointer;">
                 Logout

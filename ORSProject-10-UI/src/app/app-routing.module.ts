@@ -23,6 +23,7 @@ import { LoginComponent } from './login/login.component';
 import { SignupComponent } from './login/signup.component';
 import { ForgetpasswordComponent } from './login/forgetpassword.component';
 import { ChangepasswordComponent } from './user/changepassword.component';
+import { MyprofileComponent } from './user/myprofile.component';
 
 const routes: Routes = [
   {
@@ -49,6 +50,10 @@ const routes: Routes = [
   {
     path: 'changePassword',
     component: ChangepasswordComponent
+  },
+   {
+    path: 'myprofile/:id',
+    component: MyprofileComponent
   },
   {
     path: 'logout',

@@ -41,6 +41,7 @@ import { LoginComponent } from './login/login.component';
 import { SignupComponent } from './login/signup.component';
 import { ForgetpasswordComponent } from './login/forgetpassword.component';
 import { ChangepasswordComponent } from './user/changepassword.component';
+import { MyprofileComponent } from './user/myprofile.component';
 
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -74,7 +75,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     LoginComponent,
     SignupComponent,
     ForgetpasswordComponent,
-    ChangepasswordComponent
+    ChangepasswordComponent,
+    MyprofileComponent
   ],
 
   imports: [
