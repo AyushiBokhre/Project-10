@@ -65,6 +65,9 @@ public class JWTRequestFilter extends OncePerRequestFilter {
 
 				UserDTO dto = new UserDTO();
 				dto.setLoginId(loginId);
+				
+				Long userId = jwtUtil.extractUserId(jwtToken);
+				dto.setId(userId);
 
 				System.out.println("request filter: " + dto.getLoginId());
 

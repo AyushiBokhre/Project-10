@@ -186,12 +186,13 @@ public class UserCtl extends BaseCtl<UserForm, UserDTO, UserServiceImpl> {
 			res.setSuccess(false);
 			res.addMessage("Invalid old password");
 			return res;
-		}
+		}else {
 
 		res.setSuccess(true);
 		emailService.sendEmail(email);
 		res.addMessage("Password has been changed");
 		return res;
+		}
 	}
 }
 //	@Autowired

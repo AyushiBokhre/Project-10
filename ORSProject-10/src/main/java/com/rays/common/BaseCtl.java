@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import javax.validation.Valid;
 
@@ -22,8 +23,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.rays.dto.UserDTO;
 
-public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServiceInt<T>> {
-
+public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServiceInt<T>>
+		extends BaseReportCtl<F, T, S> {
+	
 	@Autowired
 	protected S baseService;
 
@@ -34,7 +36,7 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 
 	@ModelAttribute
 	public void setUserContext(HttpSession session) {
-		userContext = (UserContext) session.getAttribute("userContext");
+		userContext = UserContextHolder.getContext();
 		if (userContext == null) {
 			UserDTO dto = new UserDTO();
 			dto.setLoginId("root@sunilos.com");
@@ -81,7 +83,7 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 					return res;
 				}
 				baseService.update(dto, userContext);
-				res.addData(dto.getId());
+				res.addData(dto);
 				res.addMessage(dto.getTableName() + " updated successfully..!!");
 			} else {
 				if (dto.getUniqueKey() != null && !dto.getUniqueKey().equals("")) {
@@ -93,6 +95,7 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 					}
 				}
 				baseService.add(dto, userContext);
+				res.addData(dto);
 				res.addMessage(dto.getTableName() + " added successfully..!!");
 			}
 		} catch (Exception e) {
@@ -125,7 +128,7 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 			for (String id : ids) {
 				baseService.delete(Long.parseLong(id), userContext);
 			}
-			
+
 			T dto = (T) form.getDto();
 
 			List<T> list = baseService.search(dto, Integer.parseInt(pageNo), pageSize, userContext);
@@ -170,5 +173,14 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 			res.addResult("nextListSize", nextList.size());
 		}
 		return res;
+	}
+	
+	@PostMapping("/report")
+	public void report(
+	        @RequestBody F form,
+	        @RequestParam(defaultValue = PDF) String type,
+	        HttpServletResponse response) {
+
+	    generateReport(form, baseService, userContext, type, response);
 	}
 }

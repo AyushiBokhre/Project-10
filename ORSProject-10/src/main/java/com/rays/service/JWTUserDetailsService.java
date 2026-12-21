@@ -21,8 +21,8 @@ public class JWTUserDetailsService implements UserDetailsService {
 	}
 
 	@Autowired
-	UserServiceInt userService;
-
+	private UserServiceInt userService;
+	
 	@Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 
