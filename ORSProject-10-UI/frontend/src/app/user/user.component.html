@@ -1,0 +1,333 @@
+<div class="container-fluid px-3 py-3"
+    style="background-color: #FFFDF5; min-height: 100vh;">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8 col-xl-7">
+
+                <div class="card border-0 rounded-5 shadow-lg"
+                    style="background-color: #FFFFFF;">
+
+                    <div class="card-body p-4 p-md-5">
+
+                        <!-- Heading -->
+                        <div class="text-center mb-4">
+
+                        
+
+                            <h3 *ngIf="!form.data.id"
+                                class="fw-bold mb-1" style="color: #252525;">
+                                Add User
+                            </h3>
+
+                            <h3 *ngIf="form.data.id > 0"
+                                class="fw-bold mb-1" style="color: #252525;">
+                                Update User
+                            </h3>
+
+                            
+
+                        </div>
+
+                        <!-- Response Message -->
+                        <div class="mb-3">
+
+                            <div *ngIf="!form.error && form.message"
+                                class="alert alert-success rounded-3 py-2 text-center small">
+                                <i class="bi bi-check-circle-fill me-2"></i>
+                                {{ form.message }}
+                            </div>
+
+                            <div *ngIf="form.error && form.message"
+                                class="alert alert-danger rounded-3 py-2 text-center small">
+                                <i class="bi bi-exclamation-circle-fill me-2"></i>
+                                {{ form.message }}
+                            </div>
+
+                        </div>
+
+                        <form>
+
+                            <!-- Profile Image -->
+                            <div class="text-center mb-4">
+
+                                <img [src]="form.data.id ? 'http://localhost:8080/User/profilePic/' + form.data.id : 'assets/images/default.jpg'"
+                                    (error)="$any($event.target).src = 'assets/images/default.jpg'"
+                                    class="rounded-circle shadow-sm"
+                                    style="width: 100px; height: 100px; object-fit: cover; border: 4px solid #F9D84A;">
+
+                                <div class="mt-3">
+
+                                    <input type="file" name="imageId"
+                                        (change)="onFileSelect($event)"
+                                        accept="image/*"
+                                        class="form-control rounded-3 mx-auto"
+                                        style="max-width: 300px; background-color: #FFFDF5;">
+
+                                    <div class="text-danger small mt-1">
+                                        {{ form.inputerror.image }}
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Form Fields -->
+                            <div class="row g-3">
+
+                                <!-- First Name -->
+                                <div class="col-md-6">
+
+                                    <label class="form-label fw-semibold small">
+                                        First Name <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input type="text" name="firstName"
+                                        [(ngModel)]="form.data.firstName"
+                                        placeholder="Enter First Name"
+                                        class="form-control rounded-3 py-2"
+                                        style="background-color: #FFFDF5;">
+
+                                    <div class="text-danger small mt-1">
+                                        {{ form.inputerror.firstName }}
+                                    </div>
+
+                                </div>
+
+                                <!-- Last Name -->
+                                <div class="col-md-6">
+
+                                    <label class="form-label fw-semibold small">
+                                        Last Name <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input type="text" name="lastName"
+                                        [(ngModel)]="form.data.lastName"
+                                        placeholder="Enter Last Name"
+                                        class="form-control rounded-3 py-2"
+                                        style="background-color: #FFFDF5;">
+
+                                    <div class="text-danger small mt-1">
+                                        {{ form.inputerror.lastName }}
+                                    </div>
+
+                                </div>
+
+                                <!-- Login ID -->
+                                <div class="col-md-6">
+
+                                    <label class="form-label fw-semibold small">
+                                        Login ID <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input type="text" name="loginId"
+                                        [(ngModel)]="form.data.loginId"
+                                        placeholder="Enter Login ID"
+                                        class="form-control rounded-3 py-2"
+                                        style="background-color: #FFFDF5;">
+
+                                    <div class="text-danger small mt-1">
+                                        {{ form.inputerror.loginId }}
+                                    </div>
+
+                                </div>
+
+                                <!-- Password -->
+                                <div class="col-md-6">
+
+                                    <label class="form-label fw-semibold small">
+                                        Password <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input type="password" name="password"
+                                        [(ngModel)]="form.data.password"
+                                        placeholder="Enter Password"
+                                        class="form-control rounded-3 py-2"
+                                        style="background-color: #FFFDF5;">
+
+                                    <div class="text-danger small mt-1">
+                                        {{ form.inputerror.password }}
+                                    </div>
+
+                                </div>
+
+                                <!-- Date of Birth -->
+                                <div class="col-md-6">
+
+                                    <label class="form-label fw-semibold small">
+                                        Date of Birth <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input type="date" name="dob"
+                                        [ngModel]="form.data.dob | date:'yyyy-MM-dd'"
+                                        (ngModelChange)="form.data.dob = $event"
+                                        class="form-control rounded-3 py-2"
+                                        style="background-color: #FFFDF5;">
+
+                                    <div class="text-danger small mt-1">
+                                        {{ form.inputerror.dob }}
+                                    </div>
+
+                                </div>
+
+                                <!-- Gender -->
+                                <div class="col-md-6">
+
+                                    <label class="form-label fw-semibold small">
+                                        Gender <span class="text-danger">*</span>
+                                    </label>
+
+                                    <select name="gender"
+                                        [(ngModel)]="form.data.gender"
+                                        class="form-select rounded-3 py-2"
+                                        style="background-color: #FFFDF5;">
+
+                                        <option value="undefined">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+
+                                    </select>
+
+                                    <div class="text-danger small mt-1">
+                                        {{ form.inputerror.gender }}
+                                    </div>
+
+                                </div>
+
+                                <!-- Role -->
+                                <div class="col-md-6">
+
+                                    <label class="form-label fw-semibold small">
+                                        Role <span class="text-danger">*</span>
+                                    </label>
+
+                                    <select name="roleId"
+                                        [(ngModel)]="form.data.roleId"
+                                        class="form-select rounded-3 py-2"
+                                        style="background-color: #FFFDF5;">
+
+                                        <option value="undefined">Select Role</option>
+
+                                        <option *ngFor="let obj of form.preload.roleList"
+                                            [value]="obj.key">
+                                            {{ obj.value }}
+                                        </option>
+
+                                    </select>
+
+                                    <div class="text-danger small mt-1">
+                                        {{ form.inputerror.roleId }}
+                                    </div>
+
+                                </div>
+
+                                <!-- Status -->
+                                <div class="col-md-6">
+
+                                    <label class="form-label fw-semibold small">
+                                        Status <span class="text-danger">*</span>
+                                    </label>
+
+                                    <select name="status"
+                                        [(ngModel)]="form.data.status"
+                                        class="form-select rounded-3 py-2"
+                                        style="background-color: #FFFDF5;">
+
+                                        <option value="undefined">Select Status</option>
+                                        <option value="Active">Active</option>
+                                        <option value="Inactive">Inactive</option>
+
+                                    </select>
+
+                                    <div class="text-danger small mt-1">
+                                        {{ form.inputerror.status }}
+                                    </div>
+
+                                </div>
+
+                                <!-- Mobile -->
+                                <div class="col-md-6">
+
+                                    <label class="form-label fw-semibold small">
+                                        Mobile Number <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input type="text" name="phone"
+                                        [(ngModel)]="form.data.phone"
+                                        maxlength="10"
+                                        placeholder="Enter Mobile Number"
+                                        class="form-control rounded-3 py-2"
+                                        style="background-color: #FFFDF5;">
+
+                                    <div class="text-danger small mt-1">
+                                        {{ form.inputerror.phone }}
+                                    </div>
+
+                                </div>
+
+                                <!-- Alternate Mobile -->
+                                <div class="col-md-6">
+
+                                    <label class="form-label fw-semibold small">
+                                        Alternate Mobile
+                                    </label>
+
+                                    <input type="text" name="alternateMobile"
+                                        [(ngModel)]="form.data.alternateMobile"
+                                        maxlength="10"
+                                        placeholder="Enter Alternate Mobile"
+                                        class="form-control rounded-3 py-2"
+                                        style="background-color: #FFFDF5;">
+
+                                    <div class="text-danger small mt-1">
+                                        {{ form.inputerror.alternateMobile }}
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                             <!-- Buttons -->
+                    <div class="d-flex justify-content-center gap-3 mt-5">
+
+                        <button type="button"
+                            (click)="submit()"
+                            class="btn rounded-pill px-5 py-2 fw-semibold shadow-sm"
+                            style="background-color: #F9D84A;
+                                   color: #252525;">
+
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            Save
+
+                        </button>
+
+                        <button type="button"
+                            (click)="forward('/userList')"
+                            class="btn rounded-pill px-5 py-2 fw-semibold shadow-sm"
+                            style="background-color: #333333;
+                                   color: #FFFFFF;">
+
+                            <i class="bi bi-list-ul me-2"></i>
+                            List
+
+                        </button>
+
+                    </div>
+
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
