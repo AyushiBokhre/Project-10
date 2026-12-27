@@ -24,6 +24,8 @@ export class UserComponent extends BaseCtl {
 
 
   override submit() {
+    const oldId= this.form.data.id;
+
     this.httpClient.post('http://localhost:8080/User/save', this.form.data).subscribe((res: any) => {
       console.log('res => ', res)
 
@@ -41,6 +43,9 @@ export class UserComponent extends BaseCtl {
       this.form.data.id = res.result.data.id;
 
       this.myFile();
+      if(!oldId){
+        this.form.data={};
+      }
     });
   }
 
@@ -50,6 +55,8 @@ export class UserComponent extends BaseCtl {
     formData.append('file', this.fileToUpload);
     return this.httpClient.post("http://localhost:8080/User/profilePic/" + this.form.data.id, formData).subscribe((res: any) => {
       console.log(this.fileToUpload);
+      this.form.data.id = null;
+
     }, error => {
       console.log(error);
     });

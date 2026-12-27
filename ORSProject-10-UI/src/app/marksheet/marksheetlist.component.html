@@ -4,6 +4,17 @@
     <h1 align="center" style="margin-bottom: 15px; color: navy;">
         Marksheet List
     </h1>
+    
+    <!--PDF/DOC button-->
+    <div align="right">
+        <button class="btn btn-danger" target="blank" (click)="downloadReport('pdf')" style="margin-right: 8px;">
+            <i class="fa fa-file-pdf-o"></i> Download PDF
+        </button>
+
+        <button class="btn btn-primary" (click)="downloadReport('doc')">
+            <i class="fa fa-file-word-o"></i> Download DOCX
+        </button>
+    </div>
 
     <!-- Response Message -->
     <div style="height: 25px;">
@@ -20,15 +31,15 @@
     <div style="background: white; padding: 15px; margin-bottom: 20px;
                 border-radius: 6px; box-shadow: 0 1px 5px #ddd;">
         <label><b>Student Name: </b></label>
-      <select name="studentId" [(ngModel)]="form.searchParams.studentId"  style="padding: 8px; margin: 5px; border: 1px solid #ccc;
+        <select name="studentId" [(ngModel)]="form.searchParams.studentId" style="padding: 8px; margin: 5px; border: 1px solid #ccc;
                       border-radius: 4px;">
-                    <option value="undefined">------------Select------------</option>
-                    <option *ngFor="let obj of form.preload.studentList" [value]="obj.key">{{obj.value}}</option>
-                </select>
+            <option value="undefined">------------Select------------</option>
+            <option *ngFor="let obj of form.preload.studentList" [value]="obj.key">{{obj.value}}</option>
+        </select>
 
-            <span style="color: red; font-size: 13px;">
-                {{form.inputerror.studentId}}
-            </span>
+        <span style="color: red; font-size: 13px;">
+            {{form.inputerror.studentId}}
+        </span>
         <label><b>Roll Number: </b></label>
         <input type="text" [(ngModel)]="form.searchParams.rollNo" placeholder="Roll Number" style="padding: 8px; margin: 5px; border: 1px solid #ccc;
                       border-radius: 4px;">
@@ -62,7 +73,7 @@
                     </th>
 
                     <th style="padding: 10px;">S.No</th>
-                     <th style="padding: 10px;">Roll Number</th>
+                    <th style="padding: 10px;">Roll Number</th>
                     <th style="padding: 10px;">Student Name</th>
                     <th style="padding: 10px;">Physics</th>
                     <th style="padding: 10px;">Chemistry</th>
@@ -87,18 +98,19 @@
                         {{(form.pageNo*5)+i+1}}
                     </td>
 
-                     <td style="padding: 8px;">{{m.rollNo}}</td>
+                    <td style="padding: 8px;">{{m.rollNo}}</td>
                     <td style="padding: 8px;">{{m.name}}</td>
                     <td style="padding: 8px;">{{m.physics}}</td>
                     <td style="padding: 8px;">{{m.chemistry}}</td>
                     <td style="padding: 8px;">{{m.maths}}</td>
                     <td style="padding: 8px;">{{300}}</td>
                     <td style="padding: 8px;">{{m.physics + m.chemistry + m.maths}}</td>
-                    <td style="padding: 8px;">{{((m.physics + m.chemistry + m.maths) / 300) * 100 | number:'1.2-2'}}</td>
-                    <td style="padding: 8px;"*ngIf="((m.physics + m.chemistry + m.maths) / 300) * 100 >= 40">Pass</td>
-                    <td style="padding: 8px;"*ngIf="((m.physics + m.chemistry + m.maths) / 300) * 100 < 40">Fail</td>
+                    <td style="padding: 8px;">{{((m.physics + m.chemistry + m.maths) / 300) * 100 | number:'1.2-2'}}
+                    </td>
+                    <td style="padding: 8px;" *ngIf="((m.physics + m.chemistry + m.maths) / 300) * 100 >= 40">Pass</td>
+                    <td style="padding: 8px;" *ngIf="((m.physics + m.chemistry + m.maths) / 300) * 100 < 40">Fail</td>
 
-                   <td style="padding: 8px;">
+                    <td style="padding: 8px;">
                         <a (click)="forward( '/marksheet'+'/' + m.id)"
                             style="cursor: pointer; color: #1976d2; text-decoration: none;">
                             Edit

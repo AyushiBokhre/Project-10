@@ -27,7 +27,7 @@ export class BaseCtl implements OnInit {
         search: '',
         deleteMany: '',
         preload: '',
-         report: ''
+        report: ''
     }
 
     initApi(ep: any) {
@@ -37,7 +37,7 @@ export class BaseCtl implements OnInit {
         this.api.search = ep + "/search";
         this.api.deleteMany = ep + "/deleteMany";
         this.api.preload = ep + "/preload";
-         this.api.report = ep + "/report";
+        this.api.report = ep + "/report";
 
     }
 
@@ -142,24 +142,24 @@ export class BaseCtl implements OnInit {
 
     downloadReport(type: string) {
 
-    this.serviceLocator.httpService.downloadReport(
-        this.api.report,
-        this.form.searchParams,
-        type,
-        (response: Blob) => {
+        this.serviceLocator.httpService.downloadReport(
+            this.api.report,
+            this.form.searchParams,
+            type,
+            (response: Blob) => {
 
-            const url = window.URL.createObjectURL(response);
+                const url = window.URL.createObjectURL(response);
+                window.open(url, '_blank');
+                const link = document.createElement('a');
+                link.href = url;
 
-            const link = document.createElement('a');
-            link.href = url;
+                link.download = this.api.endpoint.split('/').pop() +
+                    'Report.' + (type === 'pdf' ? 'pdf' : 'docx');
 
-            link.download = this.api.endpoint.split('/').pop() +
-                'Report.' + (type === 'pdf' ? 'pdf' : 'docx');
+                link.click();
 
-            link.click();
-
-            window.URL.revokeObjectURL(url);
-        }
-    );
-}
+                window.URL.revokeObjectURL(url);
+            }
+        );
+    }
 }

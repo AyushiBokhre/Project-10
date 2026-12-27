@@ -16,8 +16,13 @@ export class SignupComponent {
     data: { id: null },
     inputerror: {},
   };
+    fileToUpload: any = null;
 
   constructor(private httpService: HttpServiceService, private router: Router) {
+  }
+  onFileSelect(event: any) {
+    this.fileToUpload = event.target.files.item(0);
+    console.log(this.fileToUpload);
   }
 
   signUp() {

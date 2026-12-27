@@ -4,6 +4,16 @@
     <h1 align="center" style="margin-bottom: 15px; color: navy;">
         Subject List
     </h1>
+    <!--PDF/DOC button-->
+    <div align="right">
+        <button class="btn btn-danger" target="blank" (click)="downloadReport('pdf')" style="margin-right: 8px;">
+            <i class="fa fa-file-pdf-o"></i> Download PDF
+        </button>
+
+        <button class="btn btn-primary" (click)="downloadReport('doc')">
+            <i class="fa fa-file-word-o"></i> Download DOCX
+        </button>
+    </div>
 
     <!-- Response Message -->
     <div style="height: 25px;">
