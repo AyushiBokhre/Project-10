@@ -1,0 +1,34 @@
+
+services:
+
+  frontend:
+    build: ./ORSProject-10-UI/frontend
+    container_name: ors-frontend
+    ports:
+      - "4200:8080"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./ORSProject-10
+    container_name: ors-backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+
+ 
+  mysql:
+    image: mysql:8.0
+    container_name: ors-mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: project10
+      MYSQL_ROOT_PASSWORD: "root"
+    ports:
+      - "3308:3306"
+    volumes:
+      - ors-mysql-data:/var/lib/mysql
+
+volumes:
+  ors-mysql-data:
